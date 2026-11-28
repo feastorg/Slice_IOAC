@@ -5,7 +5,7 @@ name: Analog I/O Conditioning
 summary: Mixed analog signal conditioning slice with protected inputs, buffered outputs, and isolated
   digital I/O.
 category: interface
-status: concept
+status: development
 hardware:
   hw_gen_current: 3
   interface: SI1
