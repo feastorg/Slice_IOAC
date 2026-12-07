@@ -1686,7 +1686,7 @@
 			(uuid "53b77f25-a794-4540-bf3d-ada62ef4fc37")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/Arduino NanoV3 + Female Headers.step"
+		(model "${KMLIB_LOCAL}/3dmodels/Boards_Modules.3dshapes/arduino_nano_v3+female_headers.step"
 			(offset
 				(xyz -1.3 4.1 12.5)
 			)
@@ -6607,7 +6607,7 @@
 			(uuid "c0928153-3b4e-41b3-9443-fcf01060c440")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_KML_CUSTOM_MODELS}/SOIC_05WU-7_DIO.step"
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/SOIC_05WU-7_DIO.step"
 			(offset
 				(xyz 0 0 0)
 			)
