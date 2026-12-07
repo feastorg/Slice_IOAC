@@ -1,26 +1,46 @@
-# Slice Template
+# Analog I/O Conditioning (IOAC)
 
-Mixed analog and digital I/O slice with protected inputs, buffered outputs, and basic control interfaces.
+IOAC is planned as a slice for basic analog signal interfacing and light
+mixed I/O: two to four protected analog inputs (±10 V range, with
+dividers, TVS and RC filtering), one or two buffered analog outputs from
+filtered PWM,
+two opto-isolated digital inputs and two protected digital outputs. It is
+for reading slow analog sensors and generating analog control signals,
+not for fast acquisition. The plan is in [`plan.md`](plan.md).
 
-Template for creating BREAD slices. Features Arduino Nano, small dimensions (70x100mm), 2 layers, and this is the second revision (TEMP_NANO_S2L-r2).
+The board does not carry that circuit yet. Today it holds only the slice
+core: the bus socket, the Nano, the 12 V to 5 V buck, the status LED, the
+E-stop input and the SW1 DIP switch on the bus lines.
 
-## Introduction
+**Board:** S, 70 × 100 mm · **MCU:** Arduino Nano ·
+**Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-[Short introduction on the project.]
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_IOAC/)
 
-## Usage
+## Connections
 
-[Explain how to use the project. Include examples and screenshots if applicable.]
+None beyond the bus socket (J1) yet: IOAC's own circuit is not designed
+([#5](https://github.com/feastorg/Slice_IOAC/issues/5)).
 
-## Documentation
+## Status
 
-Please refer to the [docs](/docs) for more info.
+- Built: not yet built. The silkscreen title still reads the template's
+  `BREAD Slice / Template / SLC_TEMP / R3 04-2025`
+  ([#11](https://github.com/feastorg/Slice_IOAC/issues/11)).
+- Tested: no bench records yet.
+- Known issues:
+  [#5](https://github.com/feastorg/Slice_IOAC/issues/5) (IOAC r2: the
+  template r4 changes and a layout review),
+  [#11](https://github.com/feastorg/Slice_IOAC/issues/11) (silk title,
+  the unused HV Relay netclass, and D2's value).
 
----
+## Use
 
-<div align="center">
-  <p>
-    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST--et--al-orange" alt="Developed by UWO-FAST et al.">
-    <img src="https://img.shields.io/badge/Powered_by-Open_Source-blue" alt="Powered by Open Source">
-  </p>
-</div>
+Firmware: none yet (`firmware/` holds a placeholder). A sketch must read
+the e-stop (D2 on a Nano) with no internal pull-up, as
+[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
+requires of a G3 board. Bus E_STOP reaches D2 through R1 (1k), and R2
+(100k) pulls D2 low, so an open line reads as a stop.
+
+SW1 connects the bus I2C, INT and SYNC lines to the Nano (A4, A5, D3 and
+D4), one switch each.
