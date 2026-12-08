@@ -7354,7 +7354,6 @@
 				(justify mirror)
 			)
 		)
-		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(property "MPN" "DFE322520FD-4R7M=P2"
 			(at 0 0 0)
 			(layer "B.Fab")
@@ -7368,6 +7367,7 @@
 				(justify mirror)
 			)
 		)
+		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/a4d66d05-b498-454f-8d54-68b671c284b9/aa9de001-57be-438d-986c-720fcbdf25a1")
 		(sheetname "/slice_template/")
 		(sheetfile "slice_template.kicad_sch")
