@@ -254,7 +254,7 @@
 				)
 			)
 		)
-		(property "Value" "1N4007"
+		(property "Value" "SM4007PL"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(uuid "c7bf0afa-bc74-43d7-9ab3-a879c562b413")
@@ -265,7 +265,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.vishay.com/docs/88503/1n4001.pdf"
+		(property "Datasheet" "https://www.mccsemi.com/pdf/Products/SM4001PL-SM4007PL(SOD-123FL).pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -278,7 +278,7 @@
 				)
 			)
 		)
-		(property "Description" "1000V 1A General Purpose Rectifier Diode, DO-41"
+		(property "Description" "1000V 1A rectifier diode, SOD-123FL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -313,6 +313,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SM4007PL-TP"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52a9e823-ec0a-4534-841e-d0ec9a09874a")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
