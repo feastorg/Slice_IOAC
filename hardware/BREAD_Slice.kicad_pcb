@@ -7,6 +7,11 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "SLC_IOAC G3 r1")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
@@ -249,7 +254,7 @@
 				)
 			)
 		)
-		(property "Value" "1N4007"
+		(property "Value" "SM4007PL"
 			(at 0 2.1 0)
 			(layer "F.Fab")
 			(uuid "c7bf0afa-bc74-43d7-9ab3-a879c562b413")
@@ -260,7 +265,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.vishay.com/docs/88503/1n4001.pdf"
+		(property "Datasheet" "https://www.mccsemi.com/pdf/Products/SM4001PL-SM4007PL(SOD-123FL).pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -273,7 +278,7 @@
 				)
 			)
 		)
-		(property "Description" "1000V 1A General Purpose Rectifier Diode, DO-41"
+		(property "Description" "1000V 1A rectifier diode, SOD-123FL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -308,6 +313,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "SM4007PL-TP"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52a9e823-ec0a-4534-841e-d0ec9a09874a")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)
@@ -5677,7 +5694,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 10V X5R"
+		(property "Value" "22u 16V X5R"
 			(at 0 -1.85 0)
 			(layer "B.Fab")
 			(uuid "3f847039-bd56-47bd-a65e-252b66b3ab1f")
@@ -6537,19 +6554,6 @@
 				(justify mirror)
 			)
 		)
-		(fp_text user "*"
-			(at -0.4699 1.4224 180)
-			(unlocked yes)
-			(layer "B.Fab")
-			(uuid "b0e7f680-401a-4756-b435-5648adb6129b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
 		(fp_text user "${REFERENCE}"
 			(at 0 0 180)
 			(unlocked yes)
@@ -6902,7 +6906,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22u 10V X5R"
+		(property "Value" "22u 16V X5R"
 			(at 0 -1.85 0)
 			(layer "B.Fab")
 			(uuid "ba70ea17-46f0-4ad7-b71b-3c39aa62c516")
@@ -7350,6 +7354,19 @@
 				(justify mirror)
 			)
 		)
+		(property "MPN" "DFE322520FD-4R7M=P2"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d4487379-b0fd-4d6c-b147-d96ca0b57c58")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/a4d66d05-b498-454f-8d54-68b671c284b9/aa9de001-57be-438d-986c-720fcbdf25a1")
 		(sheetname "/slice_template/")
@@ -7746,8 +7763,8 @@
 			)
 		)
 	)
-	(gr_text "BREAD Slice\nTemplate\nSLC_TEMP\nR3 04-2025"
-		(at 128.525 103.875 270)
+	(gr_text "BREAD Slice\nAnalog I/O\nConditioning\nSLC_IOAC\nG3 r1 12-2026"
+		(at 128.1 103.4 270)
 		(layer "F.SilkS")
 		(uuid "5abfd3cf-8b82-409d-b0dd-ab0b45a460bd")
 		(effects

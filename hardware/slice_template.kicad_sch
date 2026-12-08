@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "036a9c01-9729-44e7-aed4-04aeae3c066b")
 	(paper "A4")
+	(title_block
+		(title "SLC_IOAC G3 r1")
+		(date "2026-12")
+		(rev "G3 r1")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x10_Socket"
 			(pin_names
@@ -6952,7 +6957,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22u 10V X5R"
+		(property "Value" "22u 16V X5R"
 			(at 125.47 107.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7206,7 +7211,7 @@
 				)
 			)
 		)
-		(property "Value" "1N4007"
+		(property "Value" "SM4007PL"
 			(at 160.02 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7227,7 +7232,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.vishay.com/docs/88503/1n4001.pdf"
+		(property "Datasheet" "https://www.mccsemi.com/pdf/Products/SM4001PL-SM4007PL(SOD-123FL).pdf"
 			(at 160.02 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -7238,7 +7243,7 @@
 				)
 			)
 		)
-		(property "Description" "1000V 1A General Purpose Rectifier Diode, DO-41"
+		(property "Description" "1000V 1A rectifier diode, SOD-123FL"
 			(at 160.02 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -7261,6 +7266,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 160.02 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SM4007PL-TP"
 			(at 160.02 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -7431,6 +7447,17 @@
 				)
 			)
 		)
+		(property "MPN" "DFE322520FD-4R7M=P2"
+			(at 129.54 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b8a5560a-5f47-4c19-ac07-1420cf44228a")
 		)
@@ -7572,7 +7599,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22u 10V X5R"
+		(property "Value" "22u 16V X5R"
 			(at 136.77 107.41 0)
 			(show_name no)
 			(do_not_autoplace no)
