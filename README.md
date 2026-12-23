@@ -24,15 +24,14 @@ None beyond the bus socket (J1) yet: IOAC's own circuit is not designed
 
 ## Status
 
-- Built: not yet built. The silkscreen title still reads the template's
-  `BREAD Slice / Template / SLC_TEMP / R3 04-2025`
-  ([#11](https://github.com/feastorg/Slice_IOAC/issues/11)).
+- Built: not yet built. The silkscreen title reads
+  `BREAD Slice / Analog I/O / Conditioning / SLC_IOAC / G3 r1 12-2026`.
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering the
+  hand parts; a break-off tab sits partly in front of D1.
 - Tested: no bench records yet.
 - Known issues:
   [#5](https://github.com/feastorg/Slice_IOAC/issues/5) (IOAC r2: the
-  template r4 changes and a layout review),
-  [#11](https://github.com/feastorg/Slice_IOAC/issues/11) (silk title,
-  the unused HV Relay netclass, and D2's value).
+  template r4 changes and a layout review).
 
 ## Use
 
