@@ -13,10 +13,8 @@ Testing procedures for this Slice. Covers manual validation and optional automat
 
 ## ⚡ Power-On Verification
 
-1. Apply logic power (e.g., 5V).
-2. Confirm LED heartbeat (if present).
-3. Measure voltage rails at test points.
-4. With this Slice alone on the Loaf and nothing on its outputs: USB in, then switch the 12 V
+1. 12 V in, no Nano: 5 V, 4.096 V at U5, both analog outputs at 0 V.
+2. With this Slice alone on the Loaf and nothing on its outputs: USB in, then switch the 12 V
    on, with an oscilloscope on +5V. The peak stays under 5.5 V. This once: normally switch the
    Loaf on first.
 
