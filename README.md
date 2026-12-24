@@ -176,6 +176,10 @@ Use SPI mode 0 at 1 MHz.
   coil at 42 V and takes its energy at every switch-off, 150 mJ at the most for a single one: 0.5 A in
   0.5 H on 24 V is 146 mJ, by calculation and without the coil's resistance.
 
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at most), so it
+stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
+USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
+
 Firmware: none yet (`firmware/` holds a placeholder). A sketch must read the
 e-stop (D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
@@ -186,8 +190,8 @@ requires of a G3 board.
 - Built: not yet built. The silkscreen title reads
   `BREAD Slice / Analog I/O / Conditioning / SLC_IOAC / G3 r1 12-2026`.
 - Assembly: solder by hand the Nano (A1), D1, J1 to J6 and SW1. The other
-  125 parts have JLC numbers. Seven of them sit on the bottom side: the 5 V
-  regulator's six and C7, the LED's capacitor. 28 small parts in the dense rows
+  127 parts have JLC numbers. Nine of them sit on the bottom side: the 5 V
+  regulator's eight and C7, the LED's capacitor. 28 small parts in the dense rows
   have no reference on the silkscreen; the fab drawing has them all.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.

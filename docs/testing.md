@@ -16,6 +16,9 @@ Testing procedures for this Slice. Covers manual validation and optional automat
 1. Apply logic power (e.g., 5V).
 2. Confirm LED heartbeat (if present).
 3. Measure voltage rails at test points.
+4. With this Slice alone on the Loaf and nothing on its outputs: USB in, then switch the 12 V
+   on, with an oscilloscope on +5V. The peak stays under 5.5 V. This once: normally switch the
+   Loaf on first.
 
 ## 📟 Functional Tests
 
