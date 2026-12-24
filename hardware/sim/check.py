@@ -6,6 +6,7 @@ drift from the board: every part outside the core sheet is in every deck, with i
 and nets. The models in models/parts.lib are stand-ins I wrote from the datasheets, not the
 makers' models; each says which figures it carries.
 
+- [wiring]: the pins whose nets the README's tables give to the firmware.
 - [tolerance]: the worst case (sum) and the root sum of squares of the datasheet limits, for the
   voltage input, the current input and the analog output.
 - [[case]]: one ngspice run. `set` overrides a source ("node" = value, or a PWL string, or
@@ -54,7 +55,7 @@ def netlist() -> tuple[dict, dict]:
     parts = {c.get("ref"): c.findtext("value") for c in root.iter("comp")
              if c.find("sheetpath").get("names") != "/slice_template/"}
     pins = {(p.get("ref"), p.get("pin")): n.get("name") for n in root.iter("net") for p in n.iter("node")
-            if p.get("ref") in parts}
+            if p.get("ref") in parts or p.get("ref") == "A1"}
     return parts, pins
 
 
@@ -86,6 +87,8 @@ def elements(parts: dict, pins: dict, closed: list[int], prm: dict) -> list[str]
             out += [f"D{ref}a {n(1)} {n(3)} BAV99", f"D{ref}b {n(3)} {n(2)} BAV99"]
         elif kind == "D":  # pin 1 cathode, pin 2 anode
             out.append(f"D{ref} {n(2)} {n(1)} {value}")
+            if value == "B340A":  # its leakage, at the sheet's 0.5 mA from 24 V up
+                out.append(f"R{ref} {n(1)} {n(2)} 48k")
         elif kind == "Q" and value == "NDT3055L":  # gate, drain, source
             out.append(f"M{ref} {n(2)} {n(1)} {n(3)} NDT3055L")
         elif kind == "Q":  # base, emitter, collector
@@ -99,7 +102,7 @@ def elements(parts: dict, pins: dict, closed: list[int], prm: dict) -> list[str]
         elif value == "ADS7844E":
             out += [f"X{ref}{k} {n(k)} {n(12)} ADCIN" for k in range(1, 9)] + [f"I{ref} {n(11)} 0 DC 100u"]
         elif value == "MCP4922":
-            out += [f"X{ref}a {n(13)} {n(9)} {n(1)} {n(14)} DACH code={prm['code1']} roff={prm['dac_roff']}", f"X{ref}b {n(11)} {n(9)} {n(1)} {n(10)} DACH code={prm['code2']} roff={prm['dac_roff']}"]
+            out += [f"X{ref}a {n(13)} {n(9)} {n(1)} {n(14)} {n(4)} {n(8)} DACH code={prm['code1']} roff={prm['dac_roff']}", f"X{ref}b {n(11)} {n(9)} {n(1)} {n(10)} {n(4)} {n(8)} DACH code={prm['code2']} roff={prm['dac_roff']}"]
         elif value == "LM4040A41":
             out.append(f"X{ref} {n(1)} {n(2)} LM4040")
         elif value == "74LVC1G17":
@@ -148,13 +151,16 @@ def deck(name: str, spec: dict, case: dict, parts: dict, pins: dict) -> str:
 # ---- arithmetic
 def tolerance(spec: dict, parts: dict) -> list[tuple[str, float, dict]]:
     t = spec["tolerance"]
-    val = {r: number(v) for r, v in parts.items() if re.match(r"[RC]\d", r) and v != "OPEN"}
+    val = {r: 1e12 if v == "OPEN" else number(v) for r, v in parts.items() if re.match(r"[RC]\d", r)}
     res = []
 
-    def budget(fn, limits: dict, span: float) -> dict:
+    def budget(fn, limits: dict, span: float, drift: dict) -> dict:
         base = fn({})
         parts_ = [abs(fn({k: d}) - base) / span * 100 for k, d in limits.items()]
-        return {"worst": sum(parts_), "rss": math.sqrt(sum(x * x for x in parts_))}
+        warm = [abs(fn({k: d * t["warm"]}) - base) / span * 100 for k, d in drift.items()]
+        return {"worst": sum(parts_), "rss": math.sqrt(sum(x * x for x in parts_)), "warm": sum(parts_) + sum(warm)}
+
+    ppm, rppm = t["ref_tempco"], t["resistor_tempco"]
 
     p, vref, lsb = t["resistor"], t["vref"], t["vref"] / 4096
     adc = {"inl": t["adc_inl"] * lsb, "zero": t["adc_offset"] * lsb, "gain": t["adc_gain"] * lsb, "leak": 0.0}
@@ -163,18 +169,19 @@ def tolerance(spec: dict, parts: dict) -> list[tuple[str, float, dict]]:
         r = lambda k: val[k] * (1 + d.get(k, 0))  # noqa: E731
         ref = vref * (1 + d.get("ref", 0))
         g = 1 / r("R11") + 1 / r("R12") + 1 / r("R13")
-        s = (10 / r("R11") + ref / r("R12")) / g + d.get("vos", 0) + d.get("inl", 0) + d.get("zero", 0) + d.get("gain", 0)
+        s = (10 / r("R11") + ref / r("R12")) / g + d.get("vos", 0) + d.get("inl", 0) + d.get("zero", 0) + d.get("gain", 0) + d.get("cmrr", 0) * (10 / r("R11") + ref / r("R12")) / g
         g0 = 1 / val["R11"] + 1 / val["R12"] + 1 / val["R13"]
         return (s * vref / ref - vref / val["R12"] / g0) * g0 * val["R11"]
 
-    b = budget(ai_v, {"R11": p, "R12": p, "R13": p, "ref": t["ref"], "vos": t["mcp6004_vos"], **{k: adc[k] for k in ("inl", "zero", "gain")}}, 20)
+    b = budget(ai_v, {"R11": p, "R12": p, "R13": p, "ref": t["ref"], "vos": t["mcp6004_vos"], "cmrr": t["mcp6004_cmrr"], **{k: adc[k] for k in ("inl", "zero", "gain")}}, 20,
+               {"R11": rppm, "R12": rppm, "R13": rppm, "ref": ppm, "vos": t["mcp6004_drift"]})
     res.append(("voltage input at +10 V, % of 20 V", ai_v({}), {**b, "want": 10.0}))
 
     def ai_i(d: dict) -> float:  # mA, at 20 mA
         s = 20e-3 * val["R15"] * (1 + d.get("R15", 0)) + t["adc_leak"] * val["R18"] * d.get("leak", 0) + d.get("inl", 0) + d.get("zero", 0) + d.get("gain", 0) + t["loop_leak"] * val["R15"] * d.get("limiter", 0)
         return s / (1 + d.get("ref", 0)) / val["R15"] * 1e3
 
-    b = budget(ai_i, {"R15": p, "ref": t["ref"], "leak": 1.0, "limiter": 1.0, **{k: adc[k] for k in ("inl", "zero", "gain")}}, 16)
+    b = budget(ai_i, {"R15": p, "ref": t["ref"], "leak": 1.0, "limiter": 1.0, **{k: adc[k] for k in ("inl", "zero", "gain")}}, 16, {"R15": rppm, "ref": ppm})
     res.append(("current input at 20 mA, % of 16 mA", ai_i({}), {**b, "want": 20.0}))
 
     def ao(d: dict) -> float:  # V, for a code that asks for 10 V
@@ -183,9 +190,10 @@ def tolerance(spec: dict, parts: dict) -> list[tuple[str, float, dict]]:
         return v * (1 + val["R62"] * (1 + d.get("R62", 0)) / (val["R63"] * (1 + d.get("R63", 0))))
 
     lim = {"R62": p, "R63": p, "ref": t["ref"], "vos": t["tlv9302_vos"]}
-    b = budget(ao, {**lim, "dac_gain": t["dac_gain_max"], "dac_off": t["dac_offset_max"], "dac_inl": t["dac_inl_max"]}, 10)
-    typ = budget(ao, {**lim, "dac_gain": t["dac_gain_typ"], "dac_off": t["dac_offset_typ"], "dac_inl": t["dac_inl_typ"]}, 10)
-    res.append(("analog output at 10 V, % of 10 V", ao({}), {"worst": b["worst"], "rss": typ["rss"], "want": 10.0}))
+    b = budget(ao, {**lim, "dac_gain": t["dac_gain_max"], "dac_off": t["dac_offset_max"], "dac_inl": t["dac_inl_max"]}, 10,
+               {"R62": rppm, "R63": rppm, "ref": ppm, "vos": t["tlv9302_drift"]})
+    typ = budget(ao, {**lim, "dac_gain": t["dac_gain_typ"], "dac_off": t["dac_offset_typ"], "dac_inl": t["dac_inl_typ"]}, 10, {})
+    res.append(("analog output at 10 V, % of 10 V", ao({}), {**b, "rss": typ["rss"], "want": 10.0}))
     return res
 
 
@@ -243,15 +251,19 @@ def main() -> int:
     log = (BUILD / "all.log").read_text(encoding="utf-8", errors="replace")
     blocks = {tuple(b.split("\n", 1)[0].split()): b for b in re.split(r"^@@ ", log, flags=re.M)[1:]}
     bad = 0
-    for bname, bp, _ in boards:
+    for bname, bp, bn in boards:
         fails = []
         for title, nominal, b in tolerance(spec, bp):
             lim = spec["tolerance"]["limit"][title.split(" at ")[0]]
-            ok = b["worst"] <= lim["worst"] and b["rss"] <= lim["rss"] and abs(nominal - b["want"]) <= lim["nominal"]
+            ok = b["worst"] <= lim["worst"] and b["warm"] <= lim["warm"] and b["rss"] <= lim["rss"] and abs(nominal - b["want"]) <= lim["nominal"]
             if bname == "board":
-                print(f"{'ok  ' if ok else 'FAIL'} {title}: nominal {nominal:.4f}, worst {b['worst']:.2f} (<= {lim['worst']}), rss {b['rss']:.2f} (<= {lim['rss']})")
+                print(f"{'ok  ' if ok else 'FAIL'} {title}: nominal {nominal:.4f}, worst {b['worst']:.2f} (<= {lim['worst']}), rss {b['rss']:.2f} (<= {lim['rss']}), worst 25 K away {b['warm']:.2f} (<= {lim['warm']})")
             if not ok:
                 fails.append(title)
+        wrong = [f"{p} on {bn.get(tuple(p.split('.')))}, not {net}" for p, net in spec["wiring"].items() if bn.get(tuple(p.split("."))) != net]
+        if bname == "board":
+            print(f"{'FAIL' if wrong else 'ok  '} wiring: {len(spec['wiring'])} pins against the README's tables {wrong or ''}")
+        fails += [f"wiring {w}" for w in wrong]
         for case in spec["case"]:
             block = blocks.get((bname, case["name"]), "")
             for m in case["measure"]:
