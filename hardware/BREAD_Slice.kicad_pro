@@ -652,6 +652,38 @@
     [
       "a4d66d05-b498-454f-8d54-68b671c284b9",
       "slice_template"
+    ],
+    [
+      "fb423c07-0470-5b7d-bd13-044fcc6d0a75",
+      "Analog input 1"
+    ],
+    [
+      "5dfac05d-e87b-5ffb-9c5a-f2ec541beda9",
+      "Analog input 2"
+    ],
+    [
+      "1006b491-35e6-5192-96c3-65fdb6483f5f",
+      "Analog input 3"
+    ],
+    [
+      "a5e92c9e-4473-5094-921c-0d3fab03cd7b",
+      "Analog input 4"
+    ],
+    [
+      "989ed53c-e6e6-5f63-aae5-f0bfb7f79086",
+      "Analog output 1"
+    ],
+    [
+      "180ae942-828e-5a70-9d40-e9c20e8b5287",
+      "Analog output 2"
+    ],
+    [
+      "8530cf8f-67ac-5895-848b-bb545d39042a",
+      "Converters"
+    ],
+    [
+      "57f3e1cc-c27c-5cd2-8ac9-f702b0e03da6",
+      "Digital and gating"
     ]
   ],
   "text_variables": {
