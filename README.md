@@ -65,7 +65,7 @@ figure: its datasheet gives no limit. The last column is an estimate.
 | An analog output shorted to GND | about 21 mA, for as long as it lasts |
 | 24 V or -24 V on the 12V terminal | 24 V is blocked; -24 V trips the fuse |
 | A digital output shorted to 24 V | U9 limits the current, shuts down when hot and tries again |
-| A digital input reversed, up to 30 V | no harm |
+| A digital input reversed, up to 30 V | no harm: R88 or R89 takes 0.26 W and is a 0.66 W part |
 | Load supply reversed on a digital output | U9's body diode conducts, so the load runs; nothing on the board blocks it. **If that supply shares its 0 V with the Loaf's supply or a laptop, its + on GND shorts it through the bus ground** |
 | -24 V straight onto a digital output, with no load | **not survived**: a short through U9's body diode |
 
@@ -171,8 +171,10 @@ Use SPI mode 0 at 1 MHz.
   DIx- to GND.
 - **Digital output:** wire the load from its supply's + to DOx, and the supply's
   0 V to J6's GND. Return the load current there, not through the bus: on the
-  bus ground it can shift a current input by up to 0.7 of a step. Fit a diode across a coil that switches often: U9 clamps a
-  coil at 42 V and takes its energy each time.
+  bus ground it can shift a current input by up to 0.7 of a step. **Fit a diode across
+  any coil above 0.2 H at 0.5 A** (0.8 H at 0.25 A), and across a coil that switches often. U9 clamps a
+  coil at 42 V and takes its energy at every switch-off, 150 mJ at the most for a single one: 0.5 A in
+  0.5 H on 24 V is 146 mJ, by calculation and without the coil's resistance.
 
 Firmware: none yet (`firmware/` holds a placeholder). A sketch must read the
 e-stop (D2) with no internal pull-up, as

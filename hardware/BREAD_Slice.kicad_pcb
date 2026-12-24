@@ -9103,7 +9103,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F3301T5E"
+		(property "MPN" "ERJ-P08F3301V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9115,7 +9115,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26032"
+		(property "LCSC" "hand"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10116,7 +10116,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F3301T5E"
+		(property "MPN" "ERJ-P08F3301V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10128,7 +10128,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26032"
+		(property "LCSC" "hand"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

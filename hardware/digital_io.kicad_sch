@@ -6343,7 +6343,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F3301T5E"
+		(property "MPN" "ERJ-P08F3301V"
 			(at 40.64 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6354,7 +6354,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26032"
+		(property "LCSC" "hand"
 			(at 40.64 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7034,7 +7034,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F3301T5E"
+		(property "MPN" "ERJ-P08F3301V"
 			(at 40.64 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7045,7 +7045,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26032"
+		(property "LCSC" "hand"
 			(at 40.64 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
