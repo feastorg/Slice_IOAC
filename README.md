@@ -62,7 +62,7 @@ figure: its datasheet gives no limit. The last column is an estimate.
 | 24 V or -24 V on the 12V terminal | 24 V is blocked; -24 V trips the fuse |
 | A digital output shorted to 24 V | U9 limits the current, shuts down when hot and tries again |
 | A digital input reversed, up to 30 V | no harm |
-| Load supply reversed on a digital output | U9's body diode conducts, so the load runs; nothing on the board blocks it |
+| Load supply reversed on a digital output | U9's body diode conducts, so the load runs; nothing on the board blocks it. **If that supply shares its 0 V with the Loaf's supply or a laptop, its + on GND shorts it through the bus ground** |
 | -24 V straight onto a digital output, with no load | **not survived**: a short through U9's body diode |
 
 R65 and R75 are rated 2 W up to 70 °C, falling to nothing at 155 °C (Yageo
@@ -72,6 +72,9 @@ way there in a minute. The resistor itself is hotter than its pads, so 1.7 W
 passes its 155 °C limit even in room air. With both outputs faulted at once the
 pads end 170 °C or more above the air, which can damage the board. Disconnect the
 fault at once.
+
+Fuse a load's supply at its +, for the load: no fuse on the board is in that
+path. Connect its 0 V to J6's GND first.
 
 A load with its own supply cannot feed the 12 V bus: a digital output's drain
 connects only to its terminal, and a diode (D83) stands between the bus and
