@@ -65,7 +65,7 @@ figure: its datasheet gives no limit. The last column is an estimate.
 | An analog output shorted to GND | about 21 mA, for as long as it lasts |
 | 24 V or -24 V on the 12V terminal | 24 V is blocked; -24 V trips the fuse |
 | A digital output shorted to 24 V | U9 limits the current, shuts down when hot and tries again |
-| A digital input reversed, up to 30 V | no harm: R88 or R89 takes 0.26 W and is a 0.5 W part |
+| A digital input reversed, up to 30 V | no harm: R88 or R89 takes 0.26 W and is a 0.75 W part |
 | Load supply reversed on a digital output | U9's body diode conducts, so the load runs; nothing on the board blocks it. **If that supply shares its 0 V with the Loaf's supply or a laptop, its + on GND shorts it through the bus ground** |
 | -24 V straight onto a digital output, with no load | **not survived**: a short through U9's body diode |
 
