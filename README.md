@@ -74,7 +74,8 @@ pads end 170 °C or more above the air, which can damage the board. Disconnect t
 fault at once.
 
 Fuse a load's supply at its +, for the load: no fuse on the board is in that
-path. Connect its 0 V to J6's GND first.
+path. Check the polarity, and connect its 0 V to J6's GND first and remove it
+last, with the supply off.
 
 A load with its own supply cannot feed the 12 V bus: a digital output's drain
 connects only to its terminal, and a diode (D83) stands between the bus and
