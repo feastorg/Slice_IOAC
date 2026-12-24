@@ -45,6 +45,10 @@ named, or from the simulation in `hardware/sim`.
 | Current input, % of 16 mA | 0.74 | 0.30 | 1.13 | about 0.15 |
 | Analog output, % of 10 V | 2.6 | 0.18, with the DAC's typical errors | 2.9 | about 0.35 |
 
+**The full 0-10 V needs 11.6 V at the slice** into 5 kΩ, or 11.0 V into 10 kΩ. A Loaf may run from
+10.8 V, less what cables and connectors drop, and a starting motor pulls it lower. On a lower bus
+the top of the range is cut off.
+
 The first three columns add up the datasheet limits (`hardware/sim/check.py`).
 The DAC's own limits, 1 % offset and 1 % gain, make most of the output's
 worst case. The current input counts U3's input leakage at 1 µA, a typical
