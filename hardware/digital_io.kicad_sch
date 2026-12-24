@@ -6343,7 +6343,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-P08F3301V"
+		(property "MPN" "FRP1206F3301TS"
 			(at 40.64 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6354,7 +6354,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C55174875"
 			(at 40.64 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7034,7 +7034,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-P08F3301V"
+		(property "MPN" "FRP1206F3301TS"
 			(at 40.64 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7045,7 +7045,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C55174875"
 			(at 40.64 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
