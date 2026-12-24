@@ -1,0 +1,346 @@
+# What IOAC's own circuit must do. check.py builds each case from the board's netlist.
+
+# ---- Defaults: running, outputs asked for, nothing on the terminals
+[source]
+"+12V" = 12.0
+"+5V" = 5.0
+"/ESTOP" = 4.3        # the chain's run level (spec/slice/firmware.md)
+"/AO_EN" = 5.0
+"/DO1_ON" = 5.0
+"/DO2_ON" = 0.0
+"/ADC_CS" = 5.0
+"/DAC_CS" = 5.0
+
+[param]
+code1 = 4000          # 4000/4096 x 4.096 x 2.5 = 10.0 V
+code2 = 2000          # 5.0 V
+ro = 35               # TLV9302: 75 mV at 2 mA to 350 mV at 10 mA from the rail; 600 in the stability case
+ctr = 1.0             # TCMT1109 at about 1 mA: half of the 200 % minimum at 5 mA
+dac_roff = "500k"
+r_ptc = 6.0           # MF-MSMF020/60-2, most after a trip
+
+# ---- Arithmetic. Limits at 25 C
+[tolerance]
+resistor = 0.001      # 0.1 % parts
+vref = 4.096
+ref = 0.001           # LM4040A41
+adc_inl = 2           # ADS7844E, LSB (SBAS100A)
+adc_offset = 3
+adc_gain = 4
+adc_leak = 1e-6       # A
+loop_leak = 3e-6      # A, through Q12 at 20 mA (checked in the loop cases)
+mcp6004_vos = 4.5e-3
+tlv9302_vos = 2.5e-3
+dac_gain_max = 0.01   # MCP4922 (DS22250A), of full scale
+dac_gain_typ = 0.001
+dac_offset_max = 0.01
+dac_offset_typ = 0.0002
+dac_inl_max = 12      # LSB
+dac_inl_typ = 2
+
+[tolerance.limit]
+"voltage input" = { nominal = 0.001, worst = 0.55, rss = 0.25 }
+"current input" = { nominal = 0.001, worst = 0.75, rss = 0.35 }
+"analog output" = { nominal = 0.001, worst = 2.7, rss = 0.35 }
+
+# ---- Voltage inputs: AI = 0.2 x V + 2.048
+[[case]]
+name = "ai_volt"
+set = { "/AI1" = -10.0, "/AI2" = 0.0, "/AI3" = 10.0, "/AI4" = 5.0 }
+measure = [
+  { name = "v1", expr = "v(ai1_v)", expect = 0.048, atol = 0.002, note = "-10 V" },
+  { name = "v2", expr = "v(ai2_v)", expect = 2.048, atol = 0.002, note = "0 V" },
+  { name = "v3", expr = "v(ai3_v)", expect = 4.048, atol = 0.002, note = "+10 V" },
+  { name = "v4", expr = "v(ai4_v)", expect = 3.048, atol = 0.002, note = "+5 V" },
+  { name = "i1", expr = "v(ai1_i)", max = 0.001, note = "the loop side is off" },
+]
+
+[[case]]
+name = "ai_fault_volt"
+set = { "/AI1" = 24.0, "/AI2" = -24.0, "/AI3" = 30.0, "/AI4" = -30.0 }
+measure = [
+  { name = "i24", expr = "i(vai1)", min = -0.0002, max = 0.0, note = "A from the 24 V supply" },
+  { name = "i24n", expr = "i(vai2)", min = 0.0, max = 0.0002, note = "A" },
+  { name = "sum_hi", expr = "v(analog_input_3_sum)", max = 6.0, note = "U6's input: VDD + 1.0 V at most" },
+  { name = "sum_lo", expr = "v(analog_input_4_sum)", min = -1.0, note = "VSS - 1.0 V at least" },
+]
+
+# ---- 4-20 mA. The limiter's transistor adds a little current; it grows with temperature
+[[case]]
+name = "loop"
+switches = [1, 2, 3, 4]
+set = { "/AI1" = "I 4m", "/AI2" = "I 20m", "/AI3" = "I 12m", "/AI4" = "I 0" }
+measure = [
+  { name = "i4", expr = "v(ai1_i)", expect = 0.6, atol = 0.0015, note = "4 mA" },
+  { name = "i20", expr = "v(ai2_i)", expect = 3.0, atol = 0.003, note = "20 mA" },
+  { name = "i12", expr = "v(ai3_i)", expect = 1.8, atol = 0.0025, note = "12 mA" },
+  { name = "burden", expr = "v(ai2)", max = 4.6, note = "V at 20 mA" },
+]
+
+[[case]]
+name = "loop_hot"
+temp = 60
+switches = [1, 2]
+set = { "/AI1" = "I 4m", "/AI2" = "I 20m" }
+measure = [
+  { name = "i20", expr = "v(ai2_i)", expect = 3.0, atol = 0.006, note = "20 mA at 60 C" },
+  { name = "burden", expr = "v(ai2)", max = 4.6 },
+]
+
+[[case]]
+name = "loop_fault"
+temp = -10
+switches = [1, 2, 3, 4]
+set = { "/AI1" = 24.0, "/AI2" = -24.0, "/AI3" = 28.0, "/AI4" = "open" }
+measure = [
+  { name = "i24", expr = "-i(vai1)", min = 0.022, max = 0.037, note = "A: the limit is above 20 mA and holds" },
+  { name = "p_fet", expr = "(v(analog_input_1_loop)-v(net_q11_s))*(v(net_q11_s)-v(analog_input_1_shunt))/22", max = 0.7, note = "W in Q11 (1.1 W on a small pad)" },
+  { name = "p_fet28", expr = "(v(analog_input_3_loop)-v(net_q31_s))*(v(net_q31_s)-v(analog_input_3_shunt))/22", max = 0.85, note = "W at 28 V" },
+  { name = "p_shunt", expr = "v(analog_input_1_shunt)^2/150", max = 0.25, note = "W in R15" },
+  { name = "adc", expr = "v(ai1_i)", max = 5.3, note = "V at the ADC" },
+  { name = "i24n", expr = "i(vai2)", max = 0.0002, note = "A at -24 V: blocked" },
+]
+
+[[case]]
+name = "loop_off"
+set = { "/AI1" = 24.0, "/AI2" = 10.0 }
+measure = [
+  { name = "i24", expr = "-i(vai1)", max = 0.0002, note = "A with the switch open" },
+  { name = "sh", expr = "v(analog_input_1_shunt)", max = 0.001 },
+]
+
+# ---- Analog outputs
+[[case]]
+name = "ao"
+set = { "+12V" = 11.6 }
+load = ["RL1 ao1 0 5k", "RL2 ao2 0 10k"]
+measure = [
+  { name = "ao1", expr = "v(ao1)", expect = 10.0, atol = 0.01, note = "10 V into 5 kohm from an 11.6 V bus" },
+  { name = "ao2", expr = "v(ao2)", expect = 5.0, atol = 0.005 },
+  { name = "vref", expr = "v(vref)", expect = 4.096, atol = 0.002, note = "the reference still regulates" },
+]
+
+[[case]]
+name = "ao_low_bus"
+set = { "+12V" = 11.0 }
+load = ["RL1 ao1 0 10k"]
+measure = [{ name = "ao1", expr = "v(ao1)", expect = 10.0, atol = 0.01, note = "10 V into 10 kohm from an 11.0 V bus" }]
+
+[[case]]
+name = "ao_short"
+load = ["RL1 ao1 0 0.01"]
+measure = [
+  { name = "amps", expr = "v(ao1)/0.01", min = 0.015, max = 0.030, note = "A into a short" },
+  { name = "p_r65", expr = "(v(analog_output_1_clamp)-v(ao1))^2/470", max = 0.5, note = "W in R65" },
+  { name = "ao2", expr = "v(ao2)", expect = 5.0, atol = 0.005, note = "the other output does not move" },
+]
+
+[[case]]
+name = "ao_fault"
+param = { code1 = 4000, code2 = 0 }
+set = { "/AO1" = -24.0, "/AO2" = 24.0 }
+measure = [
+  { name = "p_r65", expr = "(v(analog_output_1_clamp)-v(ao1))^2/470", max = 2.0, note = "W in R65 at -24 V with 10 V asked for" },
+  { name = "p_r75", expr = "(v(analog_output_2_clamp)-v(ao2))^2/470", max = 2.0, note = "W in R75 at +24 V with 0 V asked for" },
+  { name = "clamp", expr = "v(analog_output_1_clamp)", min = -1.5, note = "V at U7's side" },
+  { name = "v12a", expr = "v(v12a)", max = 40.0, note = "V: U7 is rated 40 V" },
+  { name = "bus", expr = "i(vp12v)", max = 0.0, note = "A into the bus" },
+]
+
+[[case]]
+name = "ao_step"
+param = { ro = 600, code1 = 3200 }
+set = { "/AO_EN" = "PWL(0 0 1m 0 1.001m 5)" }
+load = ["RL1 ao1 0 10k", "CL1 ao1 0 100n", "RL2 ao2 0 10k", "CL2 ao2 0 1n"]
+tran = "5u 20m"
+measure = [
+  { name = "peak1", meas = "max v(ao1) from=1m to=20m", max = 8.08, note = "8 V step into 100 nF: 1 % overshoot at most" },
+  { name = "peak2", meas = "max v(ao2) from=1m to=20m", max = 5.5, note = "5 V step into 1 nF" },
+  { name = "settled", meas = "find v(ao1) at=8m", expect = 8.0, atol = 0.01, note = "7 ms after the step" },
+  { name = "ripple", meas = "pp v(ao1) from=12m to=20m", max = 0.001, note = "no oscillation" },
+]
+
+# ---- Safe state
+[[case]]
+name = "estop"
+set = { "/ESTOP" = "PWL(0 4.3 5m 4.3 5.001m 0)" }
+load = ["RL1 ao1 0 10k", "CL1 ao1 0 10n", "Vl vl 0 24", "RL vl do1 48"]
+tran = "5u 20m"
+measure = [
+  { name = "ao_run", meas = "find v(ao1) at=4.9m", expect = 10.0, atol = 0.01 },
+  { name = "do_run", meas = "find v(do1) at=4.9m", max = 0.2, note = "V across U9 at 0.5 A" },
+  { name = "ao_stop", meas = "find v(ao1) at=9m", max = 0.03, note = "V, 4 ms after the stop" },
+  { name = "do_stop", meas = "find v(do1) at=6m", min = 23.9, note = "V: the load is off within 1 ms" },
+]
+
+[[case]]
+name = "unplugged"
+param = { dac_roff = "1T" }
+set = { "/ESTOP" = "open" }
+load = ["RL1 ao1 0 10k", "Vl vl 0 24", "RL vl do1 48"]
+measure = [
+  { name = "ao1", expr = "v(ao1)", max = 0.03 },
+  { name = "do1", expr = "v(do1)", min = 23.9 },
+]
+
+[[case]]
+name = "reset"
+param = { dac_roff = "1T" }
+set = { "/AO_EN" = "open", "/DO1_ON" = "open", "/DO2_ON" = "open" }
+load = ["RL1 ao1 0 10k", "RL2 ao2 0 10k", "Vl vl 0 24", "RL vl do1 48", "RM vl do2 48"]
+measure = [
+  { name = "ao1", expr = "v(ao1)", max = 0.03, note = "every Nano pin floats, the e-stop is at run" },
+  { name = "ao2", expr = "v(ao2)", max = 0.03 },
+  { name = "do1", expr = "v(do1)", min = 23.9 },
+  { name = "do2", expr = "v(do2)", min = 23.9 },
+]
+
+[[case]]
+name = "no_5v"
+param = { dac_roff = "1T" }
+set = { "+5V" = 0.0, "/ADC_CS" = 0.0, "/DAC_CS" = 0.0, "/ESTOP" = 4.3, "/AO_EN" = 0.0, "/DO1_ON" = 0.0 }
+load = ["RL1 ao1 0 10k", "Vl vl 0 24", "RL vl do1 48"]
+measure = [
+  { name = "ao1", expr = "v(ao1)", max = 0.03, note = "12 V is there, 5 V is not" },
+  { name = "do1", expr = "v(do1)", min = 23.9 },
+]
+
+# ---- Digital outputs
+[[case]]
+name = "do_short"
+load = ["Vl vl 0 24", "RL vl do1 0.1"]
+measure = [{ name = "amps", expr = "(v(vl)-v(do1))/0.1", max = 5.1, note = "A, before U9's thermal shutdown" }]
+
+[[case]]
+name = "do_coil"
+set = { "/DO1_ON" = "PWL(0 5 40m 5 40.001m 0)" }
+load = ["Vl vl 0 24", "RL vl lx 48", "LL lx do1 100m"]
+tran = "5u 60m"
+measure = [
+  { name = "vpk", meas = "max v(do1) from=39m to=60m", max = 55.0, note = "V: U9 clamps the coil, 12.5 mJ" },
+  { name = "off", meas = "find v(do1) at=59m", expect = 24.0, atol = 1.0, note = "V: the coil has let go" },
+]
+
+# ---- A load with its own supply must not feed the bus. The bus is dead and loaded with 1 kohm
+[[case]]
+name = "backfeed"
+set = { "+12V" = "open", "+5V" = 0.0, "/ESTOP" = "open", "/AO_EN" = "open", "/DO1_ON" = "open", "/DO2_ON" = "open", "/ADC_CS" = 0.0, "/DAC_CS" = 0.0, "/AO1" = 24.0, "/12V_OUT" = 24.0 }
+load = ["Rbus p12v 0 1k", "Vl vl 0 24", "RL vl do1 48", "RM n12v_out do2 48"]
+measure = [
+  { name = "bus", expr = "v(p12v)", max = 0.6, note = "V on a dead bus, 24 V on DO1's load, DO2's load, +12V OUT and AO1" },
+]
+
+[[case]]
+name = "backfeed_live"
+set = { "/12V_OUT" = 24.0, "/DO2_ON" = 5.0 }
+load = ["RM n12v_out do2 48"]
+measure = [{ name = "bus", expr = "i(vp12v)", max = 0.0, note = "A into the live bus" }]
+
+# ---- +12 V out
+[[case]]
+name = "out12"
+load = ["RL n12v_out 0 73"]
+measure = [{ name = "volts", expr = "v(n12v_out)", min = 9.9, max = 11.4, note = "V at 0.15 A, F1 at its highest resistance" }]
+
+# ---- Isolated inputs. The Nano reads LOW below 1.5 V and HIGH above 3.0 V
+[[case]]
+name = "di"
+load = ["VI1 di1p di1m 4.5", "RG1 di1m 0 1meg", "VI2 di2p di2m 1.0", "RG2 di2m 0 1meg"]
+measure = [
+  { name = "on", expr = "v(di1)", max = 1.0, note = "V with 4.5 V in and half the rated CTR" },
+  { name = "off", expr = "v(di2)", min = 4.5, note = "V with 1.0 V in" },
+]
+
+[[case]]
+name = "di_high"
+param = { ctr = 4.0 }
+load = ["VI1 di1p di1m 30", "RG1 di1m 0 1meg", "VI2 di2p di2m -30", "RG2 di2m 0 1meg"]
+measure = [
+  { name = "amps", expr = "-i(vi1)", max = 0.010, note = "A at 30 V" },
+  { name = "p_r88", expr = "i(vi1)^2*3300", max = 0.26, note = "W in R88 at 30 V (rated 0.25; 0.16 at 24 V)" },
+  { name = "rev", expr = "v(net_d82_k)-v(di2m)", min = -1.5, note = "V across U11's LED, reversed: 6 V at most" },
+  { name = "off", expr = "v(di2)", min = 4.5 },
+]
+
+# ---- Mutations: each is one fault on the board that a check must catch
+[[mutation]]
+name = "r11_200k"
+value = { R11 = "200k" }
+[[mutation]]
+name = "r12_r13_swapped"
+value = { R12 = "200k", R13 = "120k" }
+[[mutation]]
+name = "r15_100R"
+value = { R15 = "100R" }
+[[mutation]]
+name = "r14_10R"
+value = { R14 = "10R" }
+[[mutation]]
+name = "r14_47R"
+value = { R14 = "47R" }
+[[mutation]]
+name = "q12_missing"
+value = { Q12 = "OPEN" }
+[[mutation]]
+name = "q12_base_collector_swapped"
+swap = [["Q12", "1", "3"]]
+[[mutation]]
+name = "d22_reversed"
+swap = [["D22", "1", "2"]]
+[[mutation]]
+name = "q11_gate_drain_swapped"
+swap = [["Q11", "1", "2"]]
+[[mutation]]
+name = "sw1_bypassed"
+move = [["R16", "1", "+12V"]]
+[[mutation]]
+name = "r63_300k"
+value = { R63 = "300k" }
+[[mutation]]
+name = "fb_before_r65"
+move = [["R62", "2", "/Analog output 1/CLAMP"]]
+[[mutation]]
+name = "r65_100R"
+value = { R65 = "100R" }
+[[mutation]]
+name = "c61_10p"
+value = { C61 = "10p" }
+[[mutation]]
+name = "d61_reversed"
+swap = [["D61", "1", "2"]]
+[[mutation]]
+name = "d50_shorted"
+move = [["U7", "8", "+12V"], ["D61", "2", "+12V"], ["D71", "2", "+12V"]]
+[[mutation]]
+name = "r61_missing"
+value = { R61 = "OPEN" }
+[[mutation]]
+name = "ao_gate_skips_estop"
+move = [["U8", "1", "+5V"]]
+[[mutation]]
+name = "do_gate_skips_estop"
+move = [["U8", "12", "+5V"]]
+[[mutation]]
+name = "r83_to_5v"
+move = [["R83", "2", "+5V"]]
+[[mutation]]
+name = "r82_to_5v"
+move = [["R82", "2", "+5V"]]
+[[mutation]]
+name = "r2_to_5v"
+move = [["R2", "2", "+5V"]]
+[[mutation]]
+name = "u9_gates_crossed"
+swap = [["U9", "2", "4"]]
+[[mutation]]
+name = "d83_shorted"
+move = [["F1", "1", "+12V"]]
+[[mutation]]
+name = "r88_15k"
+value = { R88 = "15k" }
+[[mutation]]
+name = "d82_missing"
+value = { D82 = "OPEN" }
+[[mutation]]
+name = "r50_4k7"
+value = { R50 = "4.7k" }
