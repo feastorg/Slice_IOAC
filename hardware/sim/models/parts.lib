@@ -1,0 +1,115 @@
+* Stand-in models for the IOAC bench, written from the datasheets. Not the makers' models.
+
+* 1N4148W (Diodes DS30086): 0.72 V at 5 mA, 0.86 V at 10 mA max, 1 uA at 75 V max, 100 V
+.model 1N4148W D(Is=2.5n N=1.9 Rs=0.6 BV=100 IBV=100u)
+* SM4007PL (MCC): 1.1 V at 1 A max, 5 uA at 1000 V max
+.model SM4007PL D(Is=5n N=1.9 Rs=0.05 BV=1000 IBV=5u)
+* B340A (Diodes): 0.5 V at 3 A, 0.5 mA at 40 V max at 25 C. check.py adds 48 kohm across it: 0.5 mA at 24 V
+.model B340A D(Is=2u N=1.05 Rs=0.03 BV=40 IBV=500u)
+* BAV99LT1 (onsemi): 0.855 V at 10 mA, 1.0 V at 50 mA max
+.model BAV99 D(Is=2.5n N=1.85 Rs=1.5 BV=100 IBV=1u)
+* ESD diodes of an op-amp or ADC input
+.model DESD D(Is=1e-14 N=1 Rs=50)
+* SMBJ30CA (Littelfuse SMBJ): 33.3 V at 1 mA min, 48.4 V at 12.4 A, 1 uA at 30 V max
+.model DZ33 D(Is=1n N=1.1 Rs=0.5 BV=33.5 IBV=1m)
+.subckt SMBJ30CA a b
+D1 a m DZ33
+D2 b m DZ33
+.ends
+
+* NDT3055L (onsemi): VGS(th) 1 to 2 V, 1.6 typical; 0.103 ohm at 4.5 V; 60 V
+.model NDT3055L VDMOS(NCHAN Vto=1.6 Kp=8 Rd=0.03 Rs=0.02 Rg=1 Cgs=300p Cgdmax=150p Cgdmin=30p Cjo=100p Is=1e-12 Rb=0.03 BV=60)
+* MMBT3904: the usual 2N3904 Gummel-Poon set; VBE 0.65 V at 1 mA, 0.58 V at 0.1 mA (onsemi, figure 19)
+.model MMBT3904 NPN(Is=6.734f Xti=3 Eg=1.11 Vaf=74.03 Bf=416.4 Ne=1.259 Ise=6.734f Ikf=66.78m Xtb=1.5 Br=0.7371 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=3.638p Mjc=0.3085 Vjc=0.75 Cje=4.493p Mje=0.2593 Vje=0.75 Tr=239.5n Tf=301.2p)
+
+* One op-amp: one pole, slew limit, output held between the rails, current limit, ESD diodes.
+* ro is the output resistance the loop sees.
+.subckt OPAMP inp inn vp vn out gbw=1meg sr=1meg isc=20m ro=100 head=20m
+Bg 0 p I = {sr*1n}*tanh({6.2832*gbw*1n/(sr*1n)}*V(inp,inn))
+Rp p 0 200meg
+Cp p 0 1n
+Bh hi 0 V = max(V(vp)-{head}, V(vn))
+Bl lo 0 V = V(vn)+{head}*0.1
+Dh p hi DLIM
+Dl lo p DLIM
+.model DLIM D(Is=1e-9 N=0.2 Rs=1)
+Bi vp out I = max({isc}*tanh((V(p)-V(out))/{ro}/{isc}), 0)
+Bs out vn I = max(-{isc}*tanh((V(p)-V(out))/{ro}/{isc}), 0)
+Ib vp inp DC 10p
+D1 inp vp DESD
+D2 vn inp DESD
+D3 inn vp DESD
+D4 vn inn DESD
+D5 out vp DESD
+D6 vn out DESD
+.ends
+* MCP6004 (DS20001733L): 1 MHz, 0.6 V/us, +-23 mA, 25 mV from the rails, inputs +-2 mA
+.subckt MCP6004 inp inn vp vn out
+X1 inp inn vp vn out OPAMP gbw=1meg sr=0.6meg isc=23m ro=200 head=25m
+.ends
+* TLV9302 (SBOS941D): 1 MHz, 3 V/us, +-60 mA, 75 mV from the rail at 2 mA, 350 mV at 10 mA, Zo 600 ohm at 1 MHz
+.subckt TLV9302 inp inn vp vn out ro=600
+X1 inp inn vp vn out OPAMP gbw=1meg sr=3meg isc=60m ro={ro} head=0.075
+.ends
+
+* ADS7844 (SBAS100A): VREF takes 100 uA at most, put in by check.py. One input: +-1 uA of leakage (the worst sign is in the arithmetic), clamps, -0.3 V to VCC + 0.3 V allowed
+.subckt ADCIN in vcc
+R1 in 0 1G
+D1 in vcc DESD
+D2 0 in DESD
+.ends
+
+* One MCP4922 channel (DS22250A), with 4.2.4 read against us: a write (a clock at sck while firmware writes SHDN = 1)
+* brings it out of shutdown though the SHDN pin is low. LDAC high: the output never takes the code. VREF 165 kohm, buffer 15 mA, shut down it is 500 kohm to ground,
+* a typical figure, so the safe-state cases take it away (dac_roff)
+.subckt DACH vref shdn vdd out sck ldac code=0 roff=500k
+Rr vref 0 165k
+Bc c 0 V = V(vref)*{code}/4096*u(2-V(ldac))
+Bon on 0 V = max(u(V(shdn)-2), u(V(sck)-2))*u(V(vdd)-2.7)
+S1 c out on 0 SON
+R5 out 0 {roff}
+.model SON SW(Vt=0.5 Vh=0.1 Ron=1 Roff=1T)
+.ends
+
+* LM4040A41 (TI): 4.096 V, 0.5 ohm, 88 uA least current
+.subckt LM4040 k a
+Bz k a I = max(0, (V(k,a)-4.0958)/0.5)
+Rz k a 60k
+.ends
+
+* 74LVC1G17 and 74HC08 at VCC = 5 V: thresholds at half supply here, 50 ohm outputs; below 2 V the 74HC08 drives nothing
+.subckt SCHMITT a vcc y
+Bx x 0 V = u(V(vcc)-2)*u(V(a)-V(vcc)/2)*V(vcc)
+Ry x y 50
+Cy y 0 10p
+Ra a 0 100meg
+.ends
+.subckt AND2 a b vcc y
+Bx x 0 V = u(V(vcc)-2)*u(V(a)-V(vcc)/2)*u(V(b)-V(vcc)/2)*V(vcc)
+Bl l 0 V = u(V(vcc)-2)
+S1 x y l 0 SLIVE
+.model SLIVE SW(Vt=0.5 Vh=0.1 Ron=50 Roff=1T)
+Cy y 0 10p
+Ra a 0 100meg
+Rb b 0 100meg
+.ends
+
+* One half of NCV8402AD (onsemi NCV8402D/D): 0.23 ohm max at 5 V, 5.0 A max current limit, 42 V to 55 V clamp,
+* VGS(th) 2.2 V max; the gate takes 50 uA at 5 V and, taken against us, nothing below 2.5 V, with 1 uA of leakage from
+* the drain through the clamp. Its thermal shutdown is not modelled.
+.subckt NCV8402 d g s
+Bd d s I = 5*tanh(max(V(d,s),0)/0.23/5)*(0.5+0.5*tanh((V(g,s)-2.2)*20))
+Bg g s I = 50u*0.5*(1+tanh((V(g,s)-3.5)*3))
+Bl d g I = 1u*tanh(max(V(d,g),0))
+Cd d s 100p
+D1 s d DBODY
+.model DBODY D(Is=1p N=1 Rs=0.05 BV=46 IBV=10m)
+.ends
+
+* TCMT1109 (Vishay 83510): VF 1.25 V at 50 mA, 1.0 V at 1 mA; CTR 200 to 400 % at 5 mA; ctr is the ratio at the case's current
+.subckt OPTO a k c e ctr=1
+D1 a m DLED
+Vm m k 0
+.model DLED D(Is=1e-14 N=1.55 Rs=1 BV=6 IBV=10u)
+Bc c e I = {ctr}*max(i(Vm),0)*tanh(max(V(c,e),0)/0.1)
+.ends

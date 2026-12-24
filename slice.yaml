@@ -1,9 +1,9 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.3 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.3'
 id: slice-ioac
 name: Analog I/O Conditioning
-summary: Mixed analog signal conditioning slice with protected inputs, buffered outputs, and isolated
-  digital I/O.
+summary: Four ±10 V or 4-20 mA inputs, two 0-10 V outputs, two isolated digital inputs and two protected low-side outputs,
+  with the outputs cut by the e-stop.
 category: interface
 status: development
 hardware:
@@ -18,12 +18,15 @@ hardware:
   mcu:
     form_factor: nano
   core: v1
+  heights:
+    F1: 1.1 # MF-MSMF020/60-2, most (Bourns); KiCad has no model of the land
 interfaces:
   host:
     address_default: null
 metadata:
   tags:
-  - analog-io
+  - analog-input
+  - analog-output
+  - 4-20ma
+  - digital-io
   - signal-conditioning
-  - mixed-signal
-  - data-acquisition

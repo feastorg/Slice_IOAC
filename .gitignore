@@ -36,3 +36,4 @@ design-block-lib-table
 # the working tree every time anyone opens the board.
 *.kicad_prl
 _gate_out/
+build/
