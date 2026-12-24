@@ -31,23 +31,24 @@ named, or from the simulation in `hardware/sim`.
 
 | | |
 | --- | --- |
-| Voltage input | ±10 V into 375 kΩ (to a 2 V level inside); 5 mV per step; 26 Hz filter |
-| Current input | 0-25 mA into 150 Ω; about 4.2 V across the terminals at 20 mA; 6.7 µA per step; 72 Hz filter |
+| Voltage input | ±10 V into 375 kΩ; 5 mV per step; 26 Hz filter. An open input reads +2.56 V |
+| Current input | 0-22 mA into 150 Ω; about 4.2 V across the terminals at 20 mA; 6.7 µA per step; 72 Hz filter |
 | Analog output | 0-10 V, 2.5 mV per step; loads of 5 kΩ or more at a bus of 11.6 V or more, 10 kΩ from 11.0 V; stable into 100 nF |
 | Digital input | on from 4.5 V, off below 1 V; 1.2 mA at 5 V, 7 mA at 24 V; 30 V at most |
 | Digital output | 5-24 V loads, 0.5 A each, switched to GND |
-| 12V terminal | 150 mA; 10 to 11.3 V, after a diode and a resettable fuse |
+| 12V terminal | 100 mA, or 150 mA up to 40 °C; 10 to 11.3 V, after a diode and a resettable fuse |
 | Bus supply | 0.2 A at most |
 
-| Accuracy at 25 °C | Worst case | Root sum of squares | After a two-point calibration |
-| --- | --- | --- | --- |
-| Voltage input, % of 20 V | 0.45 | 0.19 | about 0.15 |
-| Current input, % of 16 mA | 0.74 | 0.30 | about 0.15 |
-| Analog output, % of 10 V | 2.6 | 0.18, with the DAC's typical errors | about 0.35 |
+| Accuracy | Worst case at 25 °C | Root sum of squares | Worst case, 25 °C warmer or colder | After a two-point calibration, at 25 °C |
+| --- | --- | --- | --- | --- |
+| Voltage input, % of 20 V | 0.55 | 0.21 | 0.71 | about 0.15 |
+| Current input, % of 16 mA | 0.74 | 0.30 | 1.13 | about 0.15 |
+| Analog output, % of 10 V | 2.6 | 0.18, with the DAC's typical errors | 2.9 | about 0.35 |
 
-The first two columns add up the datasheet limits (`hardware/sim/check.py`).
+The first three columns add up the datasheet limits (`hardware/sim/check.py`).
 The DAC's own limits, 1 % offset and 1 % gain, make most of the output's
-worst case. The last column is an estimate.
+worst case. The current input counts U3's input leakage at 1 µA, a typical
+figure: its datasheet gives no limit. The last column is an estimate.
 
 ### What a wrong connection does
 
@@ -56,17 +57,23 @@ worst case. The last column is an estimate.
 | ±24 V on a voltage input | 0.1 mA flows |
 | 24 V on a current input | held at about 30 mA; the transistor (Q11, Q21, Q31 or Q41) runs warm at 0.54 W |
 | -24 V on a current input | blocked |
-| ±24 V on an analog output | the 470 Ω 2 W resistor (R65 or R75) takes up to 1.7 W and gets hot; one output at a time |
+| ±24 V on an analog output | R65 or R75 (470 Ω, 2 W) takes up to 1.7 W, or 1.2 W while that output is at 0 V. It gets very hot: clear the fault within minutes (below) |
 | An analog output shorted to GND | about 21 mA, for as long as it lasts |
 | 24 V or -24 V on the 12V terminal | 24 V is blocked; -24 V trips the fuse |
 | A digital output shorted to 24 V | U9 limits the current, shuts down when hot and tries again |
 | A digital input reversed, up to 30 V | no harm |
-| Load supply reversed on a digital output | the output conducts, so the load runs; nothing on the board blocks it |
+| Load supply reversed on a digital output | U9's body diode conducts, so the load runs; nothing on the board blocks it |
+| -24 V straight onto a digital output, with no load | **not survived**: a short through U9's body diode |
+
+R65 and R75 are rated 2 W up to 70 °C, falling to nothing at 155 °C (Yageo
+RC_L). By my estimate, with still air and the copper on this board, their pads
+end about 115 °C above the air at 1.7 W, and 80 °C at 1.2 W. In 40 °C air 1.7 W
+is therefore at the limit, not a state to leave on.
 
 A load with its own supply cannot feed the 12 V bus: a digital output's drain
 connects only to its terminal, and a diode (D83) stands between the bus and
 the 12V terminal. In simulation, 24 V on both loads, on the 12V terminal and
-on an analog output together lifts a dead bus with 1 kΩ on it by 2 mV.
+on an analog output together lifts a dead bus with 1 kΩ on it by 0.07 V.
 
 The inputs, the analog outputs and the digital outputs share the slice's
 ground. The isolation of DI1 and DI2 separates grounds; it is not a safety
@@ -76,7 +83,7 @@ barrier.
 
 While the bus E-stop is low, open or unplugged, or the slice has no 5 V, both
 analog outputs are at 0 V and both digital outputs are open, whatever the Nano
-does. 0 V is the safe level here: a drive that takes 0 V as a command needs its
+does, but for one narrow case below. 0 V is the safe level here: a drive that takes 0 V as a command needs its
 own stop. The inputs and the 12V terminal stay on.
 
 **From reset to the first DAC write:**
@@ -84,15 +91,22 @@ own stop. The inputs and the 12V terminal stay on.
 - After power-up and through the bootloader, the Nano's pins float and 100 kΩ
   resistors hold every enable low. The analog outputs are at 0 V, the digital
   outputs open.
-- When firmware raises AO_EN after power-up, the outputs still stay at 0 V
-  until the first valid write to the DAC (U4 powers up shut down).
-- After a reset of the Nano alone, assume that U4 keeps its last value. The
-  outputs go to 0 V at the reset, and **can go back to that value when AO_EN
-  rises**. Firmware must write 0 to both channels before it raises AO_EN.
+- What the DAC (U4) holds at that moment is not known: neither after power-up,
+  because its shutdown pin is low then, nor after a reset of the Nano alone.
+- So firmware writes 0 to both channels first, and raises AO_EN after that.
 
-**The outputs return by themselves when the stop is released**, if their
-enables are still high. Firmware must drop AO_EN, DO1_ON and DO2_ON when it
-sees a stop.
+**During a stop** the DAC gets no clock (U8 blocks it), so every write to it
+is lost. The ADC still works.
+
+**After a stop** the outputs return by themselves if their enables are still
+high. So firmware drops AO_EN, DO1_ON and DO2_ON when it sees a stop. After the
+release it writes 0 to both DAC channels, then raises AO_EN.
+
+One narrow case is left. Microchip's text (DS22250A, 4.2.4) can be read to say
+that a write alone wakes the DAC while its shutdown pin is low. On that reading,
+a write whose last clock comes just before the stop, and whose DAC_CS rises just
+after it, holds its value through the stop. That window is a few microseconds
+per write. Test it on the bench (below).
 
 This is a stop function with one channel and no redundancy.
 
@@ -108,7 +122,7 @@ slice goes into a Loaf.
 | D4 | SYNC | bus SYNC, through JP4 |
 | D5 | LED | status LED (WS2812B, D1) |
 | D8 | AO_EN | HIGH lets the DAC drive both analog outputs |
-| D9 | DAC_CS | DAC (U4, MCP4922) select, active LOW |
+| D9 | DAC_CS | DAC (U4, MCP4922) select, active LOW; its clock passes U8 and stops in a stop |
 | D10 | ADC_CS | ADC (U3, ADS7844) select, active LOW |
 | D11, D12, D13 | MOSI, MISO, SCK | SPI for both |
 | A0 | DO2_ON | digital output 2, HIGH = on |
@@ -124,18 +138,24 @@ slice goes into a Loaf.
 
 DAC channel A drives AO1 and B drives AO2: code × 2.5 mV. Both converters use
 the 4.096 V reference U5; set the DAC to 1x gain and unbuffered reference.
-SPI at 2 MHz or less.
+Use SPI mode 0 at 1 MHz.
 
 ## Use
 
 - **4-20 mA:** close the SW1 switch with the input's number. The input then
   sinks the loop current to GND: wire the transmitter between its supply's +
   and AIx. Leave the switch open for ±10 V. The Nano cannot read SW1.
+  The board does not mark SW1's ON side: I have not confirmed it on the CTS
+  204-4ST. Check with a meter that the closed position joins the pads across
+  the switch.
 - The 12V terminal can feed a loop only for a transmitter that works on 5.5 V.
+- **Two-wire proximity switch:** its leakage, near 1 mA, can hold a digital input
+  on. Use a three-wire one, or a resistor across the input.
 - **Digital input from a contact:** wire J6's 12V to DIx+ through the contact, and
   DIx- to GND.
 - **Digital output:** wire the load from its supply's + to DOx, and the supply's
-  0 V to J6's GND. Fit a diode across a coil that switches often: U9 clamps a
+  0 V to J6's GND. Return the load current there, not through the bus: on the
+  bus ground it can shift a current input by up to 0.7 of a step. Fit a diode across a coil that switches often: U9 clamps a
   coil at 42 V and takes its energy each time.
 
 Firmware: none yet (`firmware/` holds a placeholder). A sketch must read the
@@ -148,8 +168,8 @@ requires of a G3 board.
 - Built: not yet built. The silkscreen title reads
   `BREAD Slice / Analog I/O / Conditioning / SLC_IOAC / G3 r1 12-2026`.
 - Assembly: solder by hand the Nano (A1), D1, J1 to J6 and SW1. The other
-  124 parts have JLC numbers. Seven of them sit on the bottom side: the 5 V
-  regulator's six and C7, the LED's capacitor. 26 small parts in the dense rows
+  125 parts have JLC numbers. Seven of them sit on the bottom side: the 5 V
+  regulator's six and C7, the LED's capacitor. 28 small parts in the dense rows
   have no reference on the silkscreen; the fab drawing has them all.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
@@ -163,11 +183,13 @@ requires of a G3 board.
 
 1. 12 V in, no Nano: 5 V, 4.096 V at U5, both analog outputs at 0 V.
 2. Each safe-state case above, with a load on every output: E-stop low, open
-   and unplugged; Nano held in reset; reset with the DAC at 10 V.
+   and unplugged; Nano held in reset; reset with the DAC at 10 V. Then a stop
+   while firmware writes 10 V to both channels without a pause: 0 V every time,
+   over some thousand stops.
 3. Each input at -10, 0 and 10 V and at 4, 12 and 20 mA; the outputs at 0, 5
    and 10 V into 5 kΩ. Compare with the accuracy table.
-4. 24 V on a current input for ten minutes, and -24 V on an analog output:
-   temperature of Q11 and R65.
+4. 24 V on a current input for ten minutes: temperature of Q11. Then -24 V on an
+   analog output at 0 V and at 10 V, watching R65: stop at 140 °C.
 5. A digital output into a short from a 24 V supply limited to 5 A: it must cut
    off and recover.
 6. The output's step into 100 nF.
