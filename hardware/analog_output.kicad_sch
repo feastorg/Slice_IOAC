@@ -2650,7 +2650,7 @@
 		)
 		(uuid "0a6504c1-0f4b-5825-97df-53255980d1d6")
 	)
-	(text "Output = 2.5 x DAC, 0 to 10.24 V. The feedback is taken at the terminal, so Rx5 and Rx4 cost no accuracy.\nLoad 5 kohm or more. Short to GND: 25 mA for ever. +-24 V on the terminal: Rx5 takes up to 1.7 W.\nWith the DAC shut down (e-stop, reset, no enable) Rx1 holds the input, and the output, at 0 V."
+	(text "Output = 2.5 x DAC, 0 to 10.24 V. The feedback is taken at the terminal, so Rx5 and Rx4 cost no accuracy.\nLoad 5 kohm or more. Short to GND: 21 mA for ever. +-24 V on the terminal: Rx5 takes up to 1.7 W.\nWith the DAC shut down (e-stop, reset, no enable) Rx1 holds the input, and the output, at 0 V."
 		(exclude_from_sim no)
 		(at 81.28 116.84 0)
 		(effects

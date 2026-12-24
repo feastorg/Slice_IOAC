@@ -3565,7 +3565,7 @@
 		(dnp no)
 		(uuid "753dc5ad-ccf3-5e65-9269-9037518977c6")
 		(property "Reference" "C50"
-			(at 104.14 48.26 0)
+			(at 103.505 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3576,7 +3576,7 @@
 			)
 		)
 		(property "Value" "100n 50V X7R"
-			(at 104.14 50.8 0)
+			(at 103.505 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3735,7 +3735,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 81.28) (xy 104.14 81.28)
+			(xy 68.58 45.72) (xy 53.34 45.72)
 		)
 		(stroke
 			(width 0.2032)
@@ -3743,6 +3743,197 @@
 			(color 221 133 0 1)
 		)
 		(uuid "b408ec89-016b-5b93-8e64-8e9f63e2a66c")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 53.34 49.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8fb20285-e1dc-51e7-bf78-f89ff80a3713")
+		(property "Reference" "C58"
+			(at 50.8 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100n 50V X7R"
+			(at 50.8 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 53.34 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Decoupling"
+			(at 53.34 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 53.34 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 53.34 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "512e2532-e5db-5c7c-9d0a-0d8601a1be6b")
+		)
+		(pin "2"
+			(uuid "79a4579a-7b06-512f-afc8-e24e5a7b051e")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
+					(reference "C58")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 53.34 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e3ea9dcf-7c7a-5437-a545-38f0f67eb523")
+		(property "Reference" "#PWR303"
+			(at 53.34 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 53.34 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 53.34 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 53.34 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aaa91378-1185-5660-8d30-bc1c1ece27f0")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
+					(reference "#PWR303")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 88.9 81.28) (xy 104.14 81.28)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 221 133 0 1)
+		)
+		(uuid "677a6391-55e7-58d2-b005-0772ec2bd55d")
 	)
 	(label "VREF"
 		(at 104.14 81.28 180)
@@ -3752,7 +3943,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "70487bb5-1278-5d9d-a243-6f45a367fbbb")
+		(uuid "55bf1763-e09a-5c10-bba1-a8108288844d")
 	)
 	(wire
 		(pts
@@ -3763,7 +3954,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "11bc4deb-3537-57e4-ab37-9aff51765dce")
+		(uuid "0847510e-8e11-5348-8ef0-53d0ba1cdfbb")
 	)
 	(wire
 		(pts
@@ -3774,7 +3965,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "0847510e-8e11-5348-8ef0-53d0ba1cdfbb")
+		(uuid "0b2a5399-cf92-58b3-872d-9b83cc21f710")
 	)
 	(wire
 		(pts
@@ -3785,7 +3976,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "0b2a5399-cf92-58b3-872d-9b83cc21f710")
+		(uuid "aa87b6f8-83de-58a6-be3d-dde1f3e537d9")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3797,8 +3988,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e3ea9dcf-7c7a-5437-a545-38f0f67eb523")
-		(property "Reference" "#PWR303"
+		(uuid "e2f747e7-6438-5b3e-b09e-9846c115ae0f")
+		(property "Reference" "#PWR304"
 			(at 71.12 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3853,12 +4044,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "aaa91378-1185-5660-8d30-bc1c1ece27f0")
+			(uuid "4f502a45-73a0-5280-835b-48bf524b4b5d")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR303")
+					(reference "#PWR304")
 					(unit 1)
 				)
 			)
@@ -3976,7 +4167,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "aa87b6f8-83de-58a6-be3d-dde1f3e537d9")
+		(uuid "38bd22f1-011c-5260-a39c-d7ae7fa1436c")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -3988,8 +4179,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e2f747e7-6438-5b3e-b09e-9846c115ae0f")
-		(property "Reference" "#PWR304"
+		(uuid "d65ff140-a0a5-51ab-889f-c229923f7588")
+		(property "Reference" "#PWR305"
 			(at 121.92 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4044,12 +4235,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4f502a45-73a0-5280-835b-48bf524b4b5d")
+			(uuid "de9e8485-19b7-5615-91a0-588fb81c696e")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR304")
+					(reference "#PWR305")
 					(unit 1)
 				)
 			)
@@ -4203,9 +4394,9 @@
 			(type default)
 			(color 0 132 132 1)
 		)
-		(uuid "38bd22f1-011c-5260-a39c-d7ae7fa1436c")
+		(uuid "9d7d38d2-0755-59de-b9a4-ab0faa5b4f04")
 	)
-	(hierarchical_label "SCK"
+	(hierarchical_label "DAC_SCK"
 		(shape input)
 		(at 162.56 71.12 180)
 		(effects
@@ -4214,7 +4405,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4a3a27e0-465f-5144-be1d-37fcb7264c99")
+		(uuid "96ac4fa8-ed7c-5904-a791-ce92e3d0b629")
 	)
 	(wire
 		(pts
@@ -4225,7 +4416,7 @@
 			(type default)
 			(color 0 132 132 1)
 		)
-		(uuid "0c024a07-bfad-50c8-9256-a8ef7538f8f4")
+		(uuid "436cb7d1-37f1-5a9f-b259-440b40ce1457")
 	)
 	(hierarchical_label "MOSI"
 		(shape input)
@@ -4236,7 +4427,7 @@
 			)
 			(justify right)
 		)
-		(uuid "166ab96c-8ecf-59b5-8c28-51b6728945d2")
+		(uuid "c3c7bb7f-d526-571e-90d9-7422f6287a23")
 	)
 	(wire
 		(pts
@@ -4247,7 +4438,7 @@
 			(type default)
 			(color 0 132 132 1)
 		)
-		(uuid "18b58ba3-3d9f-5f7f-8d91-01aadf31fc35")
+		(uuid "406e3ddd-d220-5e76-857c-2d0355013a47")
 	)
 	(hierarchical_label "DAC_CS"
 		(shape input)
@@ -4258,7 +4449,7 @@
 			)
 			(justify right)
 		)
-		(uuid "aed39937-8360-500c-afc9-c42ca860e6cd")
+		(uuid "a2fc0237-8cf4-5cc5-bfd3-de5759486b66")
 	)
 	(wire
 		(pts
@@ -4269,7 +4460,7 @@
 			(type default)
 			(color 119 0 211 1)
 		)
-		(uuid "10e81f34-5068-543e-9188-adafa13305df")
+		(uuid "160825ed-b2d0-5937-9377-3748e7d1c56d")
 	)
 	(hierarchical_label "AO_ON"
 		(shape input)
@@ -4280,7 +4471,7 @@
 			)
 			(justify right)
 		)
-		(uuid "098ef841-236e-5f26-a7e8-0ae52de84fe4")
+		(uuid "df7dce46-f8fe-5068-b63b-ddf954b574b8")
 	)
 	(wire
 		(pts
@@ -4291,7 +4482,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "4bab343b-c877-5305-9a98-3d1bbf8e8b97")
+		(uuid "8d47d339-6ac7-5e0d-9d82-08b81393f8fe")
 	)
 	(wire
 		(pts
@@ -4302,7 +4493,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "8d47d339-6ac7-5e0d-9d82-08b81393f8fe")
+		(uuid "341e9dae-e711-5fe2-8f9c-eb18454e9f52")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4314,8 +4505,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d65ff140-a0a5-51ab-889f-c229923f7588")
-		(property "Reference" "#PWR305"
+		(uuid "bda1a176-252c-5450-851c-09b557ea9322")
+		(property "Reference" "#PWR306"
 			(at 180.34 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4370,12 +4561,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "de9e8485-19b7-5615-91a0-588fb81c696e")
+			(uuid "b9c05cd5-bd7f-5447-8b05-bc311b7df1f9")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR305")
+					(reference "#PWR306")
 					(unit 1)
 				)
 			)
@@ -4383,15 +4574,15 @@
 	)
 	(no_connect
 		(at 193.04 81.28)
-		(uuid "3a5baf93-c628-5f14-8087-d2dfa4169cc0")
-	)
-	(no_connect
-		(at 195.58 81.28)
 		(uuid "42050448-bdc9-58f0-be4c-cf2ae9a3e777")
 	)
 	(no_connect
-		(at 198.12 81.28)
+		(at 195.58 81.28)
 		(uuid "d7c4da7d-77b8-5131-a207-35af5644f68a")
+	)
+	(no_connect
+		(at 198.12 81.28)
+		(uuid "3b2244de-5e00-5c8e-a77a-c9f55267a918")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4403,8 +4594,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bda1a176-252c-5450-851c-09b557ea9322")
-		(property "Reference" "#PWR306"
+		(uuid "2bd0723b-473b-5a46-84f9-c2cc8a10f277")
+		(property "Reference" "#PWR307"
 			(at 200.66 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4459,12 +4650,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9c05cd5-bd7f-5447-8b05-bc311b7df1f9")
+			(uuid "2f6ba08f-6ef3-5171-b011-d1d3a7e2b281")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR306")
+					(reference "#PWR307")
 					(unit 1)
 				)
 			)
@@ -4479,7 +4670,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "bcae4fb1-2e0f-5bd2-887f-8f478f1bbe31")
+		(uuid "312c6944-f33b-5de5-82cb-53b2b731448f")
 	)
 	(wire
 		(pts
@@ -4490,7 +4681,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "312c6944-f33b-5de5-82cb-53b2b731448f")
+		(uuid "e1239b34-cf3c-5ba7-8d7a-494c17fb4024")
 	)
 	(label "+5VA"
 		(at 208.28 50.8 0)
@@ -4500,7 +4691,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2c8e5ebb-9082-555b-89c8-a3a535f68806")
+		(uuid "50513b2a-d601-513a-acb9-294376cde25d")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4615,8 +4806,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2bd0723b-473b-5a46-84f9-c2cc8a10f277")
-		(property "Reference" "#PWR307"
+		(uuid "451d4b04-075a-5bd3-b385-93117a964799")
+		(property "Reference" "#PWR308"
 			(at 223.52 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4671,12 +4862,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2f6ba08f-6ef3-5171-b011-d1d3a7e2b281")
+			(uuid "ccb18b48-d7de-5067-9597-7029e772993d")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR307")
+					(reference "#PWR308")
 					(unit 1)
 				)
 			)
@@ -4691,7 +4882,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "9a84ed13-bccc-56fd-9c3a-029a0028f868")
+		(uuid "4f2c9c6a-7d5f-593c-bec5-20932c83860d")
 	)
 	(hierarchical_label "DAC1"
 		(shape output)
@@ -4702,7 +4893,7 @@
 			)
 			(justify left)
 		)
-		(uuid "66328abf-82b6-5311-b4f0-1a59ee4db271")
+		(uuid "b1762346-9654-5aa7-af10-ed73b2e4456e")
 	)
 	(wire
 		(pts
@@ -4713,7 +4904,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "d2fb4746-b115-521b-b18f-c76e00c1280f")
+		(uuid "fbf30428-765a-56f3-905a-69a53227b450")
 	)
 	(hierarchical_label "DAC2"
 		(shape output)
@@ -4724,7 +4915,7 @@
 			)
 			(justify left)
 		)
-		(uuid "17599be0-fa89-5823-a59e-e686127f7c4d")
+		(uuid "6148d39a-4041-59ef-a1f2-8e25291af3ee")
 	)
 	(wire
 		(pts
@@ -4735,7 +4926,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "35d48721-5572-5e57-89a8-1419afe6bb61")
+		(uuid "343bfa26-9e96-523a-9006-0aab1189d5d2")
 	)
 	(label "VREF"
 		(at 231.14 66.04 180)
@@ -4745,7 +4936,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "65214940-738e-5ed7-8de3-6e6e27b6cc50")
+		(uuid "5f082228-a23d-5986-84e0-66bf031210ae")
 	)
 	(wire
 		(pts
@@ -4756,7 +4947,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "539192e2-2d30-52f7-b7ae-13f9d725bd31")
+		(uuid "404153d7-1ad5-5a21-9bc8-821278368fc7")
 	)
 	(label "VREF"
 		(at 231.14 78.74 180)
@@ -4766,7 +4957,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e6d483a6-3473-566a-8447-926660e700ae")
+		(uuid "1cd1fc33-cd44-5056-92a0-88231ca221e9")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4880,7 +5071,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "79202830-909b-580e-90a3-c109deb23bcf")
+		(uuid "80c734e8-b07b-5589-927f-2f485d368d03")
 	)
 	(wire
 		(pts
@@ -4891,7 +5082,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "80c734e8-b07b-5589-927f-2f485d368d03")
+		(uuid "4924147a-91ab-5079-b991-34212a41535a")
 	)
 	(wire
 		(pts
@@ -4902,7 +5093,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "4924147a-91ab-5079-b991-34212a41535a")
+		(uuid "62036b4e-bf79-5084-adb1-1c6a85636812")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -4914,8 +5105,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "451d4b04-075a-5bd3-b385-93117a964799")
-		(property "Reference" "#PWR308"
+		(uuid "a44a0868-1c9f-5436-8d97-189a21acd86d")
+		(property "Reference" "#PWR309"
 			(at 154.94 104.14 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4972,18 +5163,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "ccb18b48-d7de-5067-9597-7029e772993d")
+			(uuid "cae84326-b807-536a-84f0-b110984407bd")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR308")
+					(reference "#PWR309")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "SHDN low disconnects both outputs (500k to GND inside). They stay\noff after power-up until the first write. After a Nano reset the DAC\nmay still hold its last value: write 0 before raising AO_EN."
+	(text "SHDN low disconnects both outputs (500k to GND inside).\nThe DAC contents are unknown at every start:\nwrite 0 to both channels before raising AO_EN."
 		(exclude_from_sim no)
 		(at 185.42 99.06 0)
 		(effects
@@ -4992,7 +5183,7 @@
 			)
 			(justify left)
 		)
-		(uuid "34f2f278-4dda-50aa-ab75-c137aaab4217")
+		(uuid "fcf18be1-547f-547e-b14c-c50206240839")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -5004,8 +5195,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a44a0868-1c9f-5436-8d97-189a21acd86d")
-		(property "Reference" "#PWR309"
+		(uuid "fef295c6-97a5-5e2c-b52f-5ea17bf239d3")
+		(property "Reference" "#PWR310"
 			(at 25.4 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5060,12 +5251,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cae84326-b807-536a-84f0-b110984407bd")
+			(uuid "4fbacb20-0e3f-5b9d-b670-488c8dfbc89d")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR309")
+					(reference "#PWR310")
 					(unit 1)
 				)
 			)
@@ -5181,7 +5372,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "bdae0e9c-d544-5a93-aa35-76fa3a43acf2")
+		(uuid "36cda908-fea0-5011-8e68-a73f9b327283")
 	)
 	(wire
 		(pts
@@ -5192,7 +5383,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "36cda908-fea0-5011-8e68-a73f9b327283")
+		(uuid "a9df93a3-3864-5dc7-bd17-178bd64b5fa0")
 	)
 	(label "+5VA"
 		(at 50.8 132.08 0)
@@ -5202,7 +5393,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9480d63c-0304-5dcf-a877-2dea2c34b5bf")
+		(uuid "46efe666-3d17-542a-9083-e6e4b5a645b7")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -5214,8 +5405,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ec4db53a-05c0-50c7-b5f5-c929021c9c96")
-		(property "Reference" "#FLG310"
+		(uuid "649fd9ef-36b4-54e2-accd-a0b119e1aa02")
+		(property "Reference" "#FLG311"
 			(at 46.99 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5271,12 +5462,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d1bc2d7-7284-57fc-a9f0-94ae71f6ecad")
+			(uuid "8cea5ddd-59c2-5fae-8769-b88797439832")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#FLG310")
+					(reference "#FLG311")
 					(unit 1)
 				)
 			)
@@ -5395,8 +5586,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "10298560-842d-56aa-a7fe-99d2e484f7c4")
-		(property "Reference" "#PWR311"
+		(uuid "9fee2fba-3c54-5fda-8069-90713ace14bf")
+		(property "Reference" "#PWR312"
 			(at 63.5 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5451,12 +5642,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "be2fbf60-53ed-59ed-be99-80bfc8682534")
+			(uuid "bac0346f-3323-5de8-aa49-010a41f607ba")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR311")
+					(reference "#PWR312")
 					(unit 1)
 				)
 			)
@@ -5572,7 +5763,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "3b556e92-abe6-5116-96ea-4f4b557d5910")
+		(uuid "7b8d0695-9ead-52d7-ab42-1d9ec6a24224")
 	)
 	(wire
 		(pts
@@ -5583,7 +5774,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "7b8d0695-9ead-52d7-ab42-1d9ec6a24224")
+		(uuid "da1cc794-2787-5fae-a5ca-8bec596f6a26")
 	)
 	(hierarchical_label "VREF"
 		(shape output)
@@ -5594,7 +5785,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f438621e-e545-5ae8-9320-bc1551cefd7f")
+		(uuid "9cca6deb-9872-5b39-b7dd-42606ae62fa4")
 	)
 	(symbol
 		(lib_id "Reference_Voltage:LM4040DBZ-4.1")
@@ -5711,7 +5902,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "3f7cc099-c937-5009-9588-663f4e3d12e8")
+		(uuid "232df87a-8ac5-5a49-af50-223e6bfc30d2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5723,8 +5914,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9fee2fba-3c54-5fda-8069-90713ace14bf")
-		(property "Reference" "#PWR312"
+		(uuid "6c2ca983-f6a9-5c80-829b-b6fc7496aca9")
+		(property "Reference" "#PWR313"
 			(at 88.9 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5779,12 +5970,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bac0346f-3323-5de8-aa49-010a41f607ba")
+			(uuid "67b3961e-db5a-5855-9690-6931d733aebe")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR312")
+					(reference "#PWR313")
 					(unit 1)
 				)
 			)
@@ -5903,8 +6094,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6c2ca983-f6a9-5c80-829b-b6fc7496aca9")
-		(property "Reference" "#PWR313"
+		(uuid "0276bf9f-104f-5b2a-93f7-940b7eb89f43")
+		(property "Reference" "#PWR314"
 			(at 105.41 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5959,12 +6150,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "67b3961e-db5a-5855-9690-6931d733aebe")
+			(uuid "51cc5a1e-1cc6-514f-800b-e55eec5de471")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR313")
+					(reference "#PWR314")
 					(unit 1)
 				)
 			)
@@ -6083,8 +6274,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0276bf9f-104f-5b2a-93f7-940b7eb89f43")
-		(property "Reference" "#PWR314"
+		(uuid "898f07e9-d1a2-5bcc-8867-7777b5414ad8")
+		(property "Reference" "#PWR315"
 			(at 121.92 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6139,12 +6330,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "51cc5a1e-1cc6-514f-800b-e55eec5de471")
+			(uuid "0161da7b-e6d9-5b19-aa0f-9cff930b5e04")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR314")
+					(reference "#PWR315")
 					(unit 1)
 				)
 			)
@@ -6159,7 +6350,7 @@
 			)
 			(justify left)
 		)
-		(uuid "23fd4fea-6f42-5557-b289-96a86fcdf683")
+		(uuid "770bcbb1-040e-5314-abd5-9143c4e9ec7d")
 	)
 	(symbol
 		(lib_id "Amplifier_Operational:MCP6004")
@@ -6412,7 +6603,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "2f74137b-3cea-5dec-80fc-326b8123eea6")
+		(uuid "2d72f23d-1420-5b2d-b66b-f90d2a15d09a")
 	)
 	(wire
 		(pts
@@ -6423,7 +6614,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "2d72f23d-1420-5b2d-b66b-f90d2a15d09a")
+		(uuid "9786e410-da51-5db3-b44e-20a83f34cff3")
 	)
 	(wire
 		(pts
@@ -6434,7 +6625,7 @@
 			(type default)
 			(color 221 133 0 1)
 		)
-		(uuid "9786e410-da51-5db3-b44e-20a83f34cff3")
+		(uuid "2c448c83-415f-52e5-a98e-21f2c36e020e")
 	)
 	(label "+5VA"
 		(at 170.18 132.08 0)
@@ -6444,7 +6635,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e5328449-1fad-5737-b978-c76b95352e68")
+		(uuid "6cd42372-f774-5e43-bb5d-bbbf61dc5bc3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6456,8 +6647,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "898f07e9-d1a2-5bcc-8867-7777b5414ad8")
-		(property "Reference" "#PWR315"
+		(uuid "dc0b6de6-3984-571b-a963-1b0f1794822c")
+		(property "Reference" "#PWR316"
 			(at 162.56 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6512,12 +6703,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0161da7b-e6d9-5b19-aa0f-9cff930b5e04")
+			(uuid "273ecdb6-9feb-50f1-8350-0030523c0c23")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR315")
+					(reference "#PWR316")
 					(unit 1)
 				)
 			)
@@ -6533,8 +6724,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dc0b6de6-3984-571b-a963-1b0f1794822c")
-		(property "Reference" "#PWR316"
+		(uuid "34e87882-76c1-5ac0-ac55-aa6db2add6db")
+		(property "Reference" "#PWR317"
 			(at 187.96 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6589,12 +6780,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "273ecdb6-9feb-50f1-8350-0030523c0c23")
+			(uuid "650b623b-3be8-5913-b801-bf1b5a545df8")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR316")
+					(reference "#PWR317")
 					(unit 1)
 				)
 			)
@@ -6731,8 +6922,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "34e87882-76c1-5ac0-ac55-aa6db2add6db")
-		(property "Reference" "#PWR317"
+		(uuid "ea9b1aed-f1ec-5a89-83e5-35b94a017026")
+		(property "Reference" "#PWR318"
 			(at 228.6 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6787,12 +6978,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "650b623b-3be8-5913-b801-bf1b5a545df8")
+			(uuid "45ced632-11c5-56c7-b1a1-3db2da32eab7")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR317")
+					(reference "#PWR318")
 					(unit 1)
 				)
 			)
@@ -6908,7 +7099,7 @@
 			(type default)
 			(color 194 0 194 1)
 		)
-		(uuid "de0200f7-d782-5877-8145-31d94a126776")
+		(uuid "1b00c350-6efe-5f29-b5c1-8e2bc0dea50d")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -6920,8 +7111,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ea9b1aed-f1ec-5a89-83e5-35b94a017026")
-		(property "Reference" "#PWR318"
+		(uuid "14c4bcea-eea8-5ccf-8866-8aceff778af9")
+		(property "Reference" "#PWR319"
 			(at 208.28 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6976,12 +7167,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "45ced632-11c5-56c7-b1a1-3db2da32eab7")
+			(uuid "146c1110-7bd0-50ea-a274-5086ea40f8d7")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR318")
+					(reference "#PWR319")
 					(unit 1)
 				)
 			)
@@ -6996,7 +7187,7 @@
 			(type default)
 			(color 194 0 194 1)
 		)
-		(uuid "1b00c350-6efe-5f29-b5c1-8e2bc0dea50d")
+		(uuid "586a0089-17c5-5386-942e-a8d0be2b21ab")
 	)
 	(wire
 		(pts
@@ -7007,7 +7198,7 @@
 			(type default)
 			(color 194 0 194 1)
 		)
-		(uuid "586a0089-17c5-5386-942e-a8d0be2b21ab")
+		(uuid "9ddce34d-7471-5ce5-bb94-8c89df252f71")
 	)
 	(wire
 		(pts
@@ -7018,7 +7209,7 @@
 			(type default)
 			(color 194 0 194 1)
 		)
-		(uuid "9ddce34d-7471-5ce5-bb94-8c89df252f71")
+		(uuid "3262093a-c06d-5498-a707-b87f86ff4a71")
 	)
 	(hierarchical_label "V12A"
 		(shape output)
@@ -7029,7 +7220,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d2c46c91-23a7-55c4-8803-836125196401")
+		(uuid "d03aaae5-961b-5f93-a1df-5bcea3863b0b")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -7041,8 +7232,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "97abb207-b2b4-5e15-a49e-12b4d0ae18cc")
-		(property "Reference" "#FLG319"
+		(uuid "3368cea3-650b-5106-b556-64a197491f22")
+		(property "Reference" "#FLG320"
 			(at 223.52 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7098,12 +7289,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "34761cab-afa3-59af-8034-539e20f904d9")
+			(uuid "23165908-80e1-53c9-893a-56d2ecb4887e")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#FLG319")
+					(reference "#FLG320")
 					(unit 1)
 				)
 			)
@@ -7221,7 +7412,7 @@
 			(type default)
 			(color 194 0 194 1)
 		)
-		(uuid "b99f08a0-7c9f-51c0-bec1-8b89c2b7b0b4")
+		(uuid "9e7cdfdd-eb9c-5bbf-aacf-e5c4e12f50e9")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7233,8 +7424,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6d68ad64-b0b3-5fe2-9b2a-3882cb3a9f69")
-		(property "Reference" "#PWR320"
+		(uuid "66b0ffa6-9c4a-5e9f-991a-d8919d5c94c8")
+		(property "Reference" "#PWR321"
 			(at 245.11 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7289,12 +7480,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "21e850cc-3026-5c1e-ac36-915a55d9e41d")
+			(uuid "83255a00-6767-51cf-b747-017c4973b1a9")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR320")
+					(reference "#PWR321")
 					(unit 1)
 				)
 			)
@@ -7412,7 +7603,7 @@
 			(type default)
 			(color 194 0 194 1)
 		)
-		(uuid "9e7cdfdd-eb9c-5bbf-aacf-e5c4e12f50e9")
+		(uuid "7a30a140-6038-5fe6-9d63-1521117f6cb6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7424,8 +7615,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "66b0ffa6-9c4a-5e9f-991a-d8919d5c94c8")
-		(property "Reference" "#PWR321"
+		(uuid "ea4feeba-dd48-5f1c-a5b4-e931004958b1")
+		(property "Reference" "#PWR322"
 			(at 260.35 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7480,12 +7671,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "83255a00-6767-51cf-b747-017c4973b1a9")
+			(uuid "de31379f-ee1a-5d19-ad68-02df43070c85")
 		)
 		(instances
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/8530cf8f-67ac-5895-848b-bb545d39042a"
-					(reference "#PWR321")
+					(reference "#PWR322")
 					(unit 1)
 				)
 			)
@@ -7500,90 +7691,96 @@
 			)
 			(justify left)
 		)
-		(uuid "b0853df3-5e44-5d30-b97f-6358b66e3c28")
+		(uuid "f7aff84d-f32d-5fe5-b5f5-4ced0b285550")
 	)
 	(junction
-		(at 73.66 45.72)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "745b5230-396e-519d-b984-9be558044199")
-	)
-	(junction
-		(at 93.98 45.72)
+		(at 68.58 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "91dba035-b5bc-5bdf-b0e9-72441e0cb5e7")
 	)
 	(junction
-		(at 121.92 60.96)
+		(at 73.66 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3eb50012-52ca-5848-a6cc-34cbb4b4c160")
 	)
 	(junction
-		(at 172.72 78.74)
+		(at 93.98 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4f08a5df-45b2-5ef1-8521-e65e93abeb39")
 	)
 	(junction
-		(at 88.9 132.08)
+		(at 121.92 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "62794f15-0ca3-5a05-ad38-5f13139950ef")
 	)
 	(junction
-		(at 228.6 132.08)
+		(at 172.72 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e7260685-7700-528e-b60f-44003aa87f44")
 	)
 	(junction
-		(at 245.11 132.08)
+		(at 88.9 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e916a8ec-bb1a-5e6a-acdd-50ae24c926df")
 	)
 	(junction
-		(at 260.35 132.08)
+		(at 228.6 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7e20a6cd-f268-5996-a729-2724b0870275")
 	)
 	(junction
-		(at 71.12 91.44)
+		(at 245.11 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8bca8687-c0ee-5e7f-b44a-bc79798bbdc7")
 	)
 	(junction
-		(at 46.99 132.08)
+		(at 260.35 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "62d13fe8-65f6-5f08-888e-cdfdedefb37b")
 	)
 	(junction
-		(at 63.5 132.08)
+		(at 71.12 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c1394b98-a78f-5e44-a6b9-7e21b58857a5")
 	)
 	(junction
-		(at 105.41 132.08)
+		(at 46.99 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4e55aedd-9874-5e96-a1b5-99ac7bd8e36c")
 	)
 	(junction
-		(at 121.92 132.08)
+		(at 63.5 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "df0a8170-7659-5a23-aee7-9cd9c37a832e")
 	)
 	(junction
-		(at 223.52 132.08)
+		(at 105.41 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5bed7b09-02fe-51fd-8477-9094c06d2e9d")
+	)
+	(junction
+		(at 121.92 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "81832595-4f9f-57b7-bdad-54feb254de4f")
+	)
+	(junction
+		(at 223.52 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "506f4b44-fcb6-5697-86b2-1033f684882a")
 	)
 )

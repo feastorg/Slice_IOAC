@@ -2964,7 +2964,7 @@
 		)
 		(uuid "2453240c-7d0a-50a2-b492-3d36e0de3742")
 	)
-	(text "AI_V = 0.2 x input + 0.5 x VREF: 0.05 V at -10 V, 2.05 V at 0 V, 4.05 V at +10 V.\nInput 375k to VREF/2. 24 V drives 80 uA into R1, which U6 clamps (limit 2 mA)."
+	(text "AI_V = 0.2 x input + 0.5 x VREF: 0.05 V at -10 V, 2.05 V at 0 V, 4.05 V at +10 V.\nInput 375k to 2.56 V, which an open input reads.\n24 V drives 80 uA into R1, which U6 clamps (limit 2 mA)."
 		(exclude_from_sim no)
 		(at 181.61 60.96 0)
 		(effects
@@ -4517,7 +4517,7 @@
 		)
 		(uuid "c42dc8ba-460f-5016-b6a8-b2a5af70b9ac")
 	)
-	(text "AI_I = 150 ohm x loop current: 0.6 V at 4 mA, 3.0 V at 20 mA, full scale 27 mA.\nQx1, Qx2 and Rx4 hold a fault at about 30 mA: 24 V on the terminal survives.\nDx2 blocks -24 V. Burden at 20 mA about 4.2 V.\nSwitch open: Rx7 holds Qx1 off and the terminal sees only the voltage divider."
+	(text "AI_I = 150 ohm x loop current: 0.6 V at 4 mA, 3.0 V at 20 mA, limit above 22 mA.\nQx1, Qx2 and Rx4 hold a fault at about 30 mA: 24 V on the terminal survives.\nDx2 blocks -24 V. Burden at 20 mA about 4.2 V.\nSwitch open: Rx7 holds Qx1 off and the terminal sees only the voltage divider."
 		(exclude_from_sim no)
 		(at 181.61 115.57 0)
 		(effects

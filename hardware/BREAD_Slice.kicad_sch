@@ -5801,7 +5801,7 @@
 	)
 	(sheet
 		(at 91.44 172.72)
-		(size 40.64 83.82)
+		(size 40.64 88.9)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -5826,7 +5826,7 @@
 			)
 		)
 		(property "Sheetfile" "converters.kicad_sch"
-			(at 91.44 257.14 0)
+			(at 91.44 262.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5926,8 +5926,18 @@
 				(justify left)
 			)
 		)
-		(pin "MOSI" input
+		(pin "DAC_SCK" input
 			(at 91.44 223.52 180)
+			(uuid "a5fddec9-da7e-54c7-b2e0-9a915f88878c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "MOSI" input
+			(at 91.44 228.6 180)
 			(uuid "f149e84e-88f8-5939-b668-dade03cabbf6")
 			(effects
 				(font
@@ -5937,7 +5947,7 @@
 			)
 		)
 		(pin "MISO" output
-			(at 91.44 228.6 180)
+			(at 91.44 233.68 180)
 			(uuid "308d6675-3afa-5f61-a182-94040958a8a2")
 			(effects
 				(font
@@ -5947,7 +5957,7 @@
 			)
 		)
 		(pin "ADC_CS" input
-			(at 91.44 233.68 180)
+			(at 91.44 238.76 180)
 			(uuid "b062517e-b7fa-5358-891a-b29751a2a6e7")
 			(effects
 				(font
@@ -5957,7 +5967,7 @@
 			)
 		)
 		(pin "DAC_CS" input
-			(at 91.44 238.76 180)
+			(at 91.44 243.84 180)
 			(uuid "55fab6e2-455d-539e-b152-e86e8515e1a3")
 			(effects
 				(font
@@ -5967,7 +5977,7 @@
 			)
 		)
 		(pin "AO_ON" input
-			(at 91.44 243.84 180)
+			(at 91.44 248.92 180)
 			(uuid "dc38d667-2162-5020-8f51-03b69b83aae5")
 			(effects
 				(font
@@ -6224,7 +6234,7 @@
 		)
 		(uuid "2c0db3c4-85b9-5221-96b0-05086ab70e74")
 	)
-	(label "MOSI"
+	(label "DAC_SCK"
 		(at 76.2 223.52 0)
 		(effects
 			(font
@@ -6245,7 +6255,7 @@
 		)
 		(uuid "0f4d79eb-3ed6-58f8-84ea-a8f4dc449ba3")
 	)
-	(label "MISO"
+	(label "MOSI"
 		(at 76.2 228.6 0)
 		(effects
 			(font
@@ -6266,7 +6276,7 @@
 		)
 		(uuid "6c7be696-dae4-5915-b3e9-81a1ffa1957c")
 	)
-	(label "ADC_CS"
+	(label "MISO"
 		(at 76.2 233.68 0)
 		(effects
 			(font
@@ -6287,7 +6297,7 @@
 		)
 		(uuid "c3b6be99-cd0a-5a5c-a923-1133325b0371")
 	)
-	(label "DAC_CS"
+	(label "ADC_CS"
 		(at 76.2 238.76 0)
 		(effects
 			(font
@@ -6304,11 +6314,11 @@
 		(stroke
 			(width 0.2032)
 			(type default)
-			(color 0 194 0 1)
+			(color 0 132 132 1)
 		)
 		(uuid "737d6bf8-1094-5630-b363-46f7ced6be48")
 	)
-	(label "AO_ON"
+	(label "DAC_CS"
 		(at 76.2 243.84 0)
 		(effects
 			(font
@@ -6320,7 +6330,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 177.8) (xy 147.32 177.8)
+			(xy 91.44 248.92) (xy 76.2 248.92)
 		)
 		(stroke
 			(width 0.2032)
@@ -6329,19 +6339,19 @@
 		)
 		(uuid "108b597e-5dc5-5486-9ff0-e4245ebb8b17")
 	)
-	(label "DAC1"
-		(at 147.32 177.8 180)
+	(label "AO_ON"
+		(at 76.2 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "f838ce0f-6192-5dfd-aac6-869229071d3f")
 	)
 	(wire
 		(pts
-			(xy 132.08 182.88) (xy 147.32 182.88)
+			(xy 132.08 177.8) (xy 147.32 177.8)
 		)
 		(stroke
 			(width 0.2032)
@@ -6350,8 +6360,8 @@
 		)
 		(uuid "b7eb66d4-83c1-5ca2-abf6-d20fee1431ff")
 	)
-	(label "DAC2"
-		(at 147.32 182.88 180)
+	(label "DAC1"
+		(at 147.32 177.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6362,7 +6372,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 193.04) (xy 147.32 193.04)
+			(xy 132.08 182.88) (xy 147.32 182.88)
 		)
 		(stroke
 			(width 0.2032)
@@ -6371,8 +6381,8 @@
 		)
 		(uuid "dd0cf756-6fe5-5b1e-9599-9f33cd137928")
 	)
-	(label "VREF"
-		(at 147.32 193.04 180)
+	(label "DAC2"
+		(at 147.32 182.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6383,7 +6393,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 198.12) (xy 147.32 198.12)
+			(xy 132.08 193.04) (xy 147.32 193.04)
 		)
 		(stroke
 			(width 0.2032)
@@ -6391,6 +6401,27 @@
 			(color 0 194 0 1)
 		)
 		(uuid "e7f82165-43bf-53fa-9654-e5a8ad798b3d")
+	)
+	(label "VREF"
+		(at 147.32 193.04 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b177122d-3af8-58a9-9633-844bd5bfb383")
+	)
+	(wire
+		(pts
+			(xy 132.08 198.12) (xy 147.32 198.12)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "ba8e8b59-eacd-5cc9-a5ea-f76d087aebdc")
 	)
 	(label "V12A"
 		(at 147.32 198.12 180)
@@ -6400,7 +6431,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b177122d-3af8-58a9-9633-844bd5bfb383")
+		(uuid "271a8b71-1bb6-56f8-b953-60a08013790b")
 	)
 	(sheet
 		(at 175.26 172.72)
@@ -6479,8 +6510,18 @@
 				(justify left)
 			)
 		)
-		(pin "DI1+" input
+		(pin "SCK" input
 			(at 175.26 198.12 180)
+			(uuid "ffb62a02-0785-5935-88e2-02057c451f29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DI1+" input
+			(at 175.26 203.2 180)
 			(uuid "1682ca2f-c39f-57de-9acc-f2d9ab718908")
 			(effects
 				(font
@@ -6490,7 +6531,7 @@
 			)
 		)
 		(pin "DI1-" input
-			(at 175.26 203.2 180)
+			(at 175.26 208.28 180)
 			(uuid "89ff908b-1abb-51aa-98ce-52cf5e5be37f")
 			(effects
 				(font
@@ -6500,7 +6541,7 @@
 			)
 		)
 		(pin "DI2+" input
-			(at 175.26 208.28 180)
+			(at 175.26 213.36 180)
 			(uuid "125c3a69-ef40-56f7-82e4-4dadbd1d89dc")
 			(effects
 				(font
@@ -6510,7 +6551,7 @@
 			)
 		)
 		(pin "DI2-" input
-			(at 175.26 213.36 180)
+			(at 175.26 218.44 180)
 			(uuid "ede7adc4-e4d8-55c1-b4bd-a02aa60fd2d2")
 			(effects
 				(font
@@ -6529,8 +6570,18 @@
 				(justify right)
 			)
 		)
-		(pin "DI1" output
+		(pin "DAC_SCK" output
 			(at 215.9 182.88 0)
+			(uuid "aaab367d-90ed-5695-bb0e-a123d95cdae2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DI1" output
+			(at 215.9 187.96 0)
 			(uuid "a5c7f16c-28ea-591f-b494-d79f9230d83a")
 			(effects
 				(font
@@ -6540,7 +6591,7 @@
 			)
 		)
 		(pin "DI2" output
-			(at 215.9 187.96 0)
+			(at 215.9 193.04 0)
 			(uuid "b65d4869-baa1-5a06-bcbd-f0a0e57fc845")
 			(effects
 				(font
@@ -6550,7 +6601,7 @@
 			)
 		)
 		(pin "DO1" output
-			(at 215.9 193.04 0)
+			(at 215.9 198.12 0)
 			(uuid "3b759b97-ae36-54b6-98c0-dc64e16f94df")
 			(effects
 				(font
@@ -6560,7 +6611,7 @@
 			)
 		)
 		(pin "DO2" output
-			(at 215.9 198.12 0)
+			(at 215.9 203.2 0)
 			(uuid "e460deb2-c495-5358-a185-09a8d208a186")
 			(effects
 				(font
@@ -6570,7 +6621,7 @@
 			)
 		)
 		(pin "12V_OUT" output
-			(at 215.9 203.2 0)
+			(at 215.9 208.28 0)
 			(uuid "6c7a217c-1e2b-553f-95b9-89bd6cd86733")
 			(effects
 				(font
@@ -6596,31 +6647,10 @@
 			(type default)
 			(color 119 0 211 1)
 		)
-		(uuid "ba8e8b59-eacd-5cc9-a5ea-f76d087aebdc")
+		(uuid "547585b3-5af5-5a94-bc98-42ce948c16b6")
 	)
 	(label "ESTOP_OK"
 		(at 160.02 177.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "271a8b71-1bb6-56f8-b953-60a08013790b")
-	)
-	(wire
-		(pts
-			(xy 175.26 182.88) (xy 160.02 182.88)
-		)
-		(stroke
-			(width 0.2032)
-			(type default)
-			(color 0 194 0 1)
-		)
-		(uuid "547585b3-5af5-5a94-bc98-42ce948c16b6")
-	)
-	(label "DO1_ON"
-		(at 160.02 182.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6631,7 +6661,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 187.96) (xy 160.02 187.96)
+			(xy 175.26 182.88) (xy 160.02 182.88)
 		)
 		(stroke
 			(width 0.2032)
@@ -6640,8 +6670,8 @@
 		)
 		(uuid "b5d95210-eb2a-5270-883a-dbb0f2a493fc")
 	)
-	(label "DO2_ON"
-		(at 160.02 187.96 0)
+	(label "DO1_ON"
+		(at 160.02 182.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6652,7 +6682,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 193.04) (xy 160.02 193.04)
+			(xy 175.26 187.96) (xy 160.02 187.96)
 		)
 		(stroke
 			(width 0.2032)
@@ -6661,8 +6691,8 @@
 		)
 		(uuid "d3b2c835-1677-5a29-9588-8fc48d21327e")
 	)
-	(label "AO_EN"
-		(at 160.02 193.04 0)
+	(label "DO2_ON"
+		(at 160.02 187.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6673,7 +6703,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 198.12) (xy 160.02 198.12)
+			(xy 175.26 193.04) (xy 160.02 193.04)
 		)
 		(stroke
 			(width 0.2032)
@@ -6682,8 +6712,8 @@
 		)
 		(uuid "d5ff24fe-f796-5f4c-a119-534cda053779")
 	)
-	(label "DI1+"
-		(at 160.02 198.12 0)
+	(label "AO_EN"
+		(at 160.02 193.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6694,7 +6724,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 203.2) (xy 160.02 203.2)
+			(xy 175.26 198.12) (xy 160.02 198.12)
 		)
 		(stroke
 			(width 0.2032)
@@ -6703,8 +6733,8 @@
 		)
 		(uuid "5eeaec2d-4ff1-58f7-9b27-ac8ced9a8110")
 	)
-	(label "DI1-"
-		(at 160.02 203.2 0)
+	(label "SCK"
+		(at 160.02 198.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6715,7 +6745,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 208.28) (xy 160.02 208.28)
+			(xy 175.26 203.2) (xy 160.02 203.2)
 		)
 		(stroke
 			(width 0.2032)
@@ -6724,8 +6754,8 @@
 		)
 		(uuid "f3d7a37d-3bcd-598b-8d5c-270f160edd5b")
 	)
-	(label "DI2+"
-		(at 160.02 208.28 0)
+	(label "DI1+"
+		(at 160.02 203.2 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6736,7 +6766,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 213.36) (xy 160.02 213.36)
+			(xy 175.26 208.28) (xy 160.02 208.28)
 		)
 		(stroke
 			(width 0.2032)
@@ -6745,8 +6775,8 @@
 		)
 		(uuid "88fcf0bd-88f1-51d7-a8bd-7b99945940fe")
 	)
-	(label "DI2-"
-		(at 160.02 213.36 0)
+	(label "DI1-"
+		(at 160.02 208.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6757,7 +6787,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 177.8) (xy 231.14 177.8)
+			(xy 175.26 213.36) (xy 160.02 213.36)
 		)
 		(stroke
 			(width 0.2032)
@@ -6766,19 +6796,19 @@
 		)
 		(uuid "d76eb512-3ae0-5d7a-8f8f-7c10bfccd9f7")
 	)
-	(label "AO_ON"
-		(at 231.14 177.8 180)
+	(label "DI2+"
+		(at 160.02 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "64481398-a15c-5373-86af-55cc0b9dd510")
 	)
 	(wire
 		(pts
-			(xy 215.9 182.88) (xy 231.14 182.88)
+			(xy 175.26 218.44) (xy 160.02 218.44)
 		)
 		(stroke
 			(width 0.2032)
@@ -6787,19 +6817,19 @@
 		)
 		(uuid "26957921-7d91-5445-abdb-5b5b41f0f46d")
 	)
-	(label "DI1"
-		(at 231.14 182.88 180)
+	(label "DI2-"
+		(at 160.02 218.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "36c57bd3-b73a-59ed-a812-941539bd13a4")
 	)
 	(wire
 		(pts
-			(xy 215.9 187.96) (xy 231.14 187.96)
+			(xy 215.9 177.8) (xy 231.14 177.8)
 		)
 		(stroke
 			(width 0.2032)
@@ -6808,8 +6838,8 @@
 		)
 		(uuid "926445c3-3a70-5f2a-9d95-967222936245")
 	)
-	(label "DI2"
-		(at 231.14 187.96 180)
+	(label "AO_ON"
+		(at 231.14 177.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6820,7 +6850,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 193.04) (xy 231.14 193.04)
+			(xy 215.9 182.88) (xy 231.14 182.88)
 		)
 		(stroke
 			(width 0.2032)
@@ -6829,8 +6859,8 @@
 		)
 		(uuid "5c9883af-8ccf-5d1e-9fe9-b4b2210a59eb")
 	)
-	(label "DO1"
-		(at 231.14 193.04 180)
+	(label "DAC_SCK"
+		(at 231.14 182.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6841,7 +6871,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 198.12) (xy 231.14 198.12)
+			(xy 215.9 187.96) (xy 231.14 187.96)
 		)
 		(stroke
 			(width 0.2032)
@@ -6850,8 +6880,8 @@
 		)
 		(uuid "e8f811f3-c5bb-5497-909b-a331905c8ac6")
 	)
-	(label "DO2"
-		(at 231.14 198.12 180)
+	(label "DI1"
+		(at 231.14 187.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6862,7 +6892,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 203.2) (xy 231.14 203.2)
+			(xy 215.9 193.04) (xy 231.14 193.04)
 		)
 		(stroke
 			(width 0.2032)
@@ -6871,8 +6901,8 @@
 		)
 		(uuid "0d54b480-a255-565b-9ed6-b997e9faf2f7")
 	)
-	(label "12V_OUT"
-		(at 231.14 203.2 180)
+	(label "DI2"
+		(at 231.14 193.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6880,6 +6910,69 @@
 			(justify right bottom)
 		)
 		(uuid "ee1ca477-dd0f-55be-9e4c-5e5d2e3411cb")
+	)
+	(wire
+		(pts
+			(xy 215.9 198.12) (xy 231.14 198.12)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "ad14a397-3358-553f-83dc-2cb2fec17d55")
+	)
+	(label "DO1"
+		(at 231.14 198.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f6d3b382-f329-5063-b3d4-a506abb6d089")
+	)
+	(wire
+		(pts
+			(xy 215.9 203.2) (xy 231.14 203.2)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "484abf83-5ca2-58ea-be32-38c3a5fec3fa")
+	)
+	(label "DO2"
+		(at 231.14 203.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "43abc967-c546-58cb-a5e6-559a6125bc10")
+	)
+	(wire
+		(pts
+			(xy 215.9 208.28) (xy 231.14 208.28)
+		)
+		(stroke
+			(width 0.2032)
+			(type default)
+			(color 0 194 0 1)
+		)
+		(uuid "473041c0-cc3c-5ebd-9d46-3b80de5f46d2")
+	)
+	(label "12V_OUT"
+		(at 231.14 208.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5580a634-2bb8-556b-b0ff-1b81d08b61dd")
 	)
 	(rectangle
 		(start 320.04 30.48)
@@ -6891,7 +6984,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "4f768889-7206-507d-b153-6f92e06e70a5")
+		(uuid "4d289795-46ba-5833-9a0d-2811ab974e10")
 	)
 	(text "Front terminals"
 		(exclude_from_sim no)
@@ -6903,7 +6996,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2bc24006-af40-5cba-bec2-d5206fd4cb29")
+		(uuid "448d3f4f-273b-578c-98b5-7b43d76b6ce4")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x04")
@@ -7021,7 +7114,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "484abf83-5ca2-58ea-be32-38c3a5fec3fa")
+		(uuid "4508471f-0554-572b-acce-e1e03f8fc6e6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7111,7 +7204,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "145a91a3-820b-5aca-a17d-0431a9bb4316")
+		(uuid "005ce49e-ac9c-5c5d-924b-ad7cfcfcbd37")
 	)
 	(label "AI2"
 		(at 342.9 50.8 0)
@@ -7121,7 +7214,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d248a6ed-590d-5250-8573-e0f349637dec")
+		(uuid "9839393c-eb9f-5c6a-a5f3-c0d7b8391228")
 	)
 	(wire
 		(pts
@@ -7132,7 +7225,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "a85a5081-7f1e-5907-918c-1bf4519ad328")
+		(uuid "b1f1d965-b934-5a87-b80f-53a69e3164a3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7222,7 +7315,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "80c465f9-17d0-5ab6-b664-a51a63ba172f")
+		(uuid "44bb0595-5067-5122-83c6-3c109ab6f058")
 	)
 	(label "AI1"
 		(at 342.9 55.88 0)
@@ -7232,7 +7325,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ade72459-7f8a-5c64-a457-ed628551a11e")
+		(uuid "814f7b9a-6075-59cf-b70c-250c50fe1f36")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x04")
@@ -7350,7 +7443,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "4508471f-0554-572b-acce-e1e03f8fc6e6")
+		(uuid "6b287975-7a3a-5782-bf5a-0cc1204cc178")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7440,7 +7533,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "005ce49e-ac9c-5c5d-924b-ad7cfcfcbd37")
+		(uuid "825771f0-7bed-5117-909d-b6c1545c6132")
 	)
 	(label "AI4"
 		(at 342.9 88.9 0)
@@ -7450,7 +7543,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9839393c-eb9f-5c6a-a5f3-c0d7b8391228")
+		(uuid "53d05d54-e4ad-5c02-a764-7ffe885671f9")
 	)
 	(wire
 		(pts
@@ -7461,7 +7554,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "b1f1d965-b934-5a87-b80f-53a69e3164a3")
+		(uuid "d09a95a3-d9bb-52bf-bce7-c02059a78465")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7551,7 +7644,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "44bb0595-5067-5122-83c6-3c109ab6f058")
+		(uuid "f3a479b3-ea95-5cc8-a5ca-6fb929330d44")
 	)
 	(label "AI3"
 		(at 342.9 93.98 0)
@@ -7561,7 +7654,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "814f7b9a-6075-59cf-b70c-250c50fe1f36")
+		(uuid "4684b76b-3248-5f82-8a5c-db399c0ade61")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x04")
@@ -7679,7 +7772,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "6b287975-7a3a-5782-bf5a-0cc1204cc178")
+		(uuid "708292b4-8131-52d2-8875-616901a5b5a7")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7769,7 +7862,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "825771f0-7bed-5117-909d-b6c1545c6132")
+		(uuid "4dc65045-8460-509b-bc74-7b83fa90ccb3")
 	)
 	(label "AO2"
 		(at 342.9 127 0)
@@ -7779,7 +7872,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "53d05d54-e4ad-5c02-a764-7ffe885671f9")
+		(uuid "5ab9af2a-e314-5dd2-abd7-c8e982ad5465")
 	)
 	(wire
 		(pts
@@ -7790,7 +7883,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "d09a95a3-d9bb-52bf-bce7-c02059a78465")
+		(uuid "d609bcef-217b-5e66-bb3b-b4938de712cc")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7880,7 +7973,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "f3a479b3-ea95-5cc8-a5ca-6fb929330d44")
+		(uuid "ac4664b3-1418-5e1d-93fc-108c9f854f81")
 	)
 	(label "AO1"
 		(at 342.9 132.08 0)
@@ -7890,7 +7983,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4684b76b-3248-5f82-8a5c-db399c0ade61")
+		(uuid "b2b93f43-1e1e-57ed-8b6c-18f861e4ac85")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x04")
@@ -8008,7 +8101,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "708292b4-8131-52d2-8875-616901a5b5a7")
+		(uuid "6d24b217-8c6d-5908-b9de-fe41cf7557cd")
 	)
 	(label "DI2-"
 		(at 342.9 162.56 0)
@@ -8018,7 +8111,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "76cefed6-8242-5966-9371-0db26c909033")
+		(uuid "ef0e83d4-3250-5357-be7a-f8b9e5a15bcd")
 	)
 	(wire
 		(pts
@@ -8029,7 +8122,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "1a2ac0db-51dc-5374-a147-f2022d833627")
+		(uuid "f9eaabeb-daee-527c-881a-7de3401fa610")
 	)
 	(label "DI2+"
 		(at 342.9 165.1 0)
@@ -8039,7 +8132,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5ccbd1cb-d951-5382-85fc-74b1e8df52a1")
+		(uuid "b668f1e0-5c31-528a-89aa-458c8bd786ce")
 	)
 	(wire
 		(pts
@@ -8050,7 +8143,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "ac4664b3-1418-5e1d-93fc-108c9f854f81")
+		(uuid "18b17d29-09c9-5fdf-bdf9-ab046defe803")
 	)
 	(label "DI1-"
 		(at 342.9 167.64 0)
@@ -8060,7 +8153,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b2b93f43-1e1e-57ed-8b6c-18f861e4ac85")
+		(uuid "4f389128-fa5d-5585-bdfd-5652f57dbc39")
 	)
 	(wire
 		(pts
@@ -8071,7 +8164,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "6d24b217-8c6d-5908-b9de-fe41cf7557cd")
+		(uuid "5b2855ce-7fb3-5564-937a-48df4eae824e")
 	)
 	(label "DI1+"
 		(at 342.9 170.18 0)
@@ -8081,7 +8174,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ef0e83d4-3250-5357-be7a-f8b9e5a15bcd")
+		(uuid "b5655ee0-a084-54c6-b0da-de5d1c0c2eac")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x04")
@@ -8199,7 +8292,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "f9eaabeb-daee-527c-881a-7de3401fa610")
+		(uuid "35b6cc65-2b07-570e-87c7-56f6d6808fdb")
 	)
 	(label "12V_OUT"
 		(at 342.9 200.66 0)
@@ -8209,7 +8302,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b668f1e0-5c31-528a-89aa-458c8bd786ce")
+		(uuid "134e5e9b-b6ad-53e9-b1a8-7d59f8347122")
 	)
 	(wire
 		(pts
@@ -8220,7 +8313,7 @@
 			(type default)
 			(color 0 0 0 1)
 		)
-		(uuid "18b17d29-09c9-5fdf-bdf9-ab046defe803")
+		(uuid "e989effa-dfc9-5edc-8625-1975c16da99d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8310,7 +8403,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "9351dc0b-eaaa-51b6-ac9a-969cd09c1c15")
+		(uuid "1cf60dd3-63c0-5b02-a802-6e4ca5890536")
 	)
 	(label "DO2"
 		(at 342.9 205.74 0)
@@ -8320,7 +8413,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b3b5ece6-0030-5e9d-b575-34b52c294873")
+		(uuid "ec3581a5-463e-5652-a2cf-f499ab8e2177")
 	)
 	(wire
 		(pts
@@ -8331,7 +8424,7 @@
 			(type default)
 			(color 0 194 0 1)
 		)
-		(uuid "27ade0f9-9236-514e-a6fd-05dd085fdd36")
+		(uuid "cb072dfb-d9c0-55ec-896b-21347a07b362")
 	)
 	(label "DO1"
 		(at 342.9 208.28 0)
@@ -8341,7 +8434,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a69e7b80-d6b7-5dfd-9deb-8c40c9059f21")
+		(uuid "7fd56ca4-338b-51cf-8450-39bff8a1e257")
 	)
 	(text "Inputs AI1-AI4 and outputs share the GND terminals; DI1 and DI2 are isolated.\nReturn a DO load to the GND terminal of J6, beside it."
 		(exclude_from_sim no)
@@ -8352,7 +8445,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c094cb6f-8539-5e74-bcd7-ff3adf065a92")
+		(uuid "394c3eb8-3a97-5131-b389-bd1ee9153f21")
 	)
 	(text "SLC_IOAC: four +-10 V or 4-20 mA inputs, two 0-10 V outputs, two isolated 5-24 V inputs, two 0.5 A low-side outputs.\nThe slice_template sheet is the core v1 slice. Build option B (12 V to the Nano VIN) is not offered."
 		(exclude_from_sim no)
@@ -8363,7 +8456,7 @@
 			)
 			(justify left)
 		)
-		(uuid "93e1b0eb-f883-53e1-8ed0-243790c6dd08")
+		(uuid "be71eba0-9913-54c2-8801-97a08f6713ef")
 	)
 	(symbol
 		(lib_id "Graphic:Logo_Open_Hardware_Small")
@@ -8446,37 +8539,37 @@
 		(at 134.62 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "3ece75ec-fb3f-5159-bb9c-757a6cf27baf")
+		(uuid "0a802cba-e045-5041-9b17-857c33a66694")
 	)
 	(junction
 		(at 170.18 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c002d909-4967-51fe-b8f0-15a54f1eb916")
+		(uuid "b6293fc3-b1f0-5d56-ab6e-af5315cc6175")
 	)
 	(junction
 		(at 124.46 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "76b7060f-262f-5dd8-bfab-bfaf7e08ae1c")
+		(uuid "5181e17c-93b1-5a27-b45f-a5af1f07a3ed")
 	)
 	(junction
 		(at 124.46 127)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "122ba447-75b9-5f0b-96c4-9b05ab8f39ab")
+		(uuid "afd1b9c1-3e3a-511c-84b0-375ef87343e9")
 	)
 	(junction
 		(at 124.46 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "55091263-d14d-5c96-8c70-70f7b882dcae")
+		(uuid "dd40d656-8bca-5c95-b6b1-1f8e149fa960")
 	)
 	(junction
 		(at 111.76 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f7d33978-c0c4-5dc5-a9ff-0f5f81d02692")
+		(uuid "0492cfc1-0258-5f28-8544-a7793fb7a944")
 	)
 	(sheet_instances
 		(path "/"
