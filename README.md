@@ -57,7 +57,7 @@ figure: its datasheet gives no limit. The last column is an estimate.
 | ±24 V on a voltage input | 0.1 mA flows |
 | 24 V on a current input | held at about 30 mA; the transistor (Q11, Q21, Q31 or Q41) runs warm at 0.54 W |
 | -24 V on a current input | blocked |
-| ±24 V on an analog output | R65 or R75 (470 Ω, 2 W) takes up to 1.7 W, or 1.2 W while that output is at 0 V. It gets very hot: clear the fault within minutes (below) |
+| ±24 V on an analog output | R65 or R75 (470 Ω, 2 W) takes up to 1.7 W, or 1.2 W while that output is at 0 V. It gets very hot: disconnect it at once (below) |
 | An analog output shorted to GND | about 21 mA, for as long as it lasts |
 | 24 V or -24 V on the 12V terminal | 24 V is blocked; -24 V trips the fuse |
 | A digital output shorted to 24 V | U9 limits the current, shuts down when hot and tries again |
@@ -67,8 +67,11 @@ figure: its datasheet gives no limit. The last column is an estimate.
 
 R65 and R75 are rated 2 W up to 70 °C, falling to nothing at 155 °C (Yageo
 RC_L). By my estimate, with still air and the copper on this board, their pads
-end about 115 °C above the air at 1.7 W, and 80 °C at 1.2 W. In 40 °C air 1.7 W
-is therefore at the limit, not a state to leave on.
+end about 115 °C above the air at 1.7 W and 80 °C at 1.2 W, and are most of the
+way there in a minute. The resistor itself is hotter than its pads, so 1.7 W
+passes its 155 °C limit even in room air. With both outputs faulted at once the
+pads end 170 °C or more above the air, which can damage the board. Disconnect the
+fault at once.
 
 A load with its own supply cannot feed the 12 V bus: a digital output's drain
 connects only to its terminal, and a diode (D83) stands between the bus and
@@ -148,7 +151,8 @@ Use SPI mode 0 at 1 MHz.
 
 - **4-20 mA:** close the SW1 switch with the input's number. The input then
   sinks the loop current to GND: wire the transmitter between its supply's +
-  and AIx. Leave the switch open for ±10 V. The Nano cannot read SW1.
+  and AIx, and the supply's 0 V to the GND beside it. Leave the switch open for
+  ±10 V. The Nano cannot read SW1.
   The board does not mark SW1's ON side: I have not confirmed it on the CTS
   204-4ST. Check with a meter that the closed position joins the pads across
   the switch.
