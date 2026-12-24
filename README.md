@@ -108,6 +108,10 @@ a write whose last clock comes just before the stop, and whose DAC_CS rises just
 after it, holds its value through the stop. That window is a few microseconds
 per write. Test it on the bench (below).
 
+A glitch on the stop line that starts and ends within one HIGH phase of the DAC's
+clock adds a clock edge. It can shift that write by a bit and give a wrong output
+until the next write, so firmware repeats its writes instead of writing once.
+
 This is a stop function with one channel and no redundancy.
 
 For bench use without a backplane, close JP5 ("BENCH"), and open it before the
