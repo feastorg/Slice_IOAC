@@ -227,10 +227,12 @@ takes the outputs to 0 V. J6's 12V terminal has no switch: a load on it always c
 sketch remembers it. If the controller that feeds the stop line goes off with the 12 V, all outputs go to their
 safe state. They can come back by themselves with it, unless the sketch remembers the stop.
 
-Firmware: none yet (`firmware/` holds a placeholder). A sketch must read the
-e-stop (D2) with no internal pull-up, as
+Firmware: `firmware/` holds a sketch for the bench, not a product. It prints the inputs once a second, and switches
+the outputs on single characters from the serial monitor (`x`: everything off), for steps 10 to 15 of
+[Testing](docs/testing.md). It has not run on hardware. Any other sketch must read the e-stop (D2) with no
+internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board. It must also follow the rules for the first DAC write, for a stop and for a missing 12 V
+requires of a G3 board, and follow the rules for the first DAC write, for a stop and for a missing 12 V
 in [Safe state](#safe-state).
 
 ## Status
