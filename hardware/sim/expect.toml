@@ -327,6 +327,23 @@ set = { "/12V_OUT" = 24.0, "/DO2_ON" = 5.0 }
 load = ["RM n12v_out do2 48"]
 measure = [{ name = "bus", expr = "i(vp12v)", max = 0.0, note = "A into the live bus" }]
 
+# ---- USB alone, sketch and stop line at run: +5V stands at 4.45 V, the bus is dead and loaded with 1 kohm. D85 blocks the
+# buck (the core sheet is not in the bench). What is left is the DAC: it feeds U7 through its input diodes (TLV9302, 7.3.7),
+# so the analog outputs do not fall to 0 V. How U7 behaves there is not in its sheet, which starts at 4.5 V. It takes 300 uA here.
+[[case]]
+name = "usb_alone"
+switches = [1]
+param = { code2 = 4000 }
+set = { "+12V" = "open", "+5V" = 4.45, "/AO_EN" = 4.45, "/DO1_ON" = 4.45, "/ADC_CS" = 4.45, "/DAC_CS" = 4.45, "/AI1" = 12.0 }
+load = ["Rbus p12v 0 1k", "Iq v12a 0 300u", "RL1 ao1 0 10k", "RL2 ao2 0 10k", "Vl vl 0 24", "RL vl do1 48", "R12 n12v_out 0 720"]
+measure = [
+  { name = "bus", expr = "v(p12v)", max = 0.1, note = "V on the bus: D50's leakage from U7's supply" },
+  { name = "out12", expr = "v(n12v_out)", max = 0.1, note = "V at the 12V terminal" },
+  { name = "ao1", expr = "v(ao1)", min = 1.0, max = 3.6, note = "V: not 0, 10 V asked for" },
+  { name = "do1", expr = "v(do1)", max = 0.2, note = "V: a load with its own supply stays on" },
+  { name = "loop", expr = "-i(vai1)", max = 0.0001, note = "A: the loop opens, so the input reads 0 mA" },
+]
+
 # ---- 1 A pushed into each terminal, either way: its TVS holds it (48.4 V at 12.4 A)
 [[case]]
 name = "surge"

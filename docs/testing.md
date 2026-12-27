@@ -27,6 +27,8 @@ repeat it before you go on. Values marked "calculated" are mine.
 - **Releasing the stop can switch a load on.** The hardware does not remember a stop: every output that the
   Nano still asks for comes back at once. Only a sketch can hold it off. Connect nothing that moves on this
   page, and keep clear of the load when you release the stop.
+- **The same when the 12 V returns with USB in:** the analog outputs and a load on J6's `12V` come back by
+  themselves. On USB alone the analog outputs do not go to 0 V.
 - **"Switch off"** means: the second supply, then USB out, then the 12 V. Wait until +5V reads under 1 V.
 - **If something smokes or gets hot: both supplies off at their output switches (in the Loaf, its supply
   too), then USB.**
@@ -49,7 +51,8 @@ repeat it before you go on. Values marked "calculated" are mine.
 
    | Red lead | Black lead | Good | If not |
    | --- | --- | --- | --- |
-   | J1 pin 2 (12V) | GND | climbs above 10 kΩ | near 0: a short near U1, C1 or SW1 |
+   | J1 pin 2 (12V) | GND | climbs above 10 kΩ | near 0: a short near J1, SW1, D50 or D83. Under 10 kΩ, but not near 0: a short behind D85, see the next row |
+   | D85 (back), the end with the band | GND | climbs above 10 kΩ | near 0: a short at C1 or U1 |
    | +5V | GND | climbs above 1 kΩ | near 0: a short near U1, L1 or D1 |
    | U1 pin 1 (back, at `*`), on the pin itself | +5V | under 1 Ω | solder it: without it +5V can rise far above 5 V |
    | C57, the end toward J2 | GND | climbs above 10 kΩ | near 0: a short at U7, D61 or D71 |
@@ -67,8 +70,8 @@ beside the plus, is the bus clock: 12 V must not touch it.
    again: C52, the end nearer the bus socket, reads 4.08 to 4.11 V, C57 11.5 to 12 V, and `AO1` and `AO2`
    under 0.05 V.
    - +5V above 5.3 V: the 12 V off at once, then check U1's pin 1. Supply at its limit: back to step 3.
-   - +5V missing or late: R92, R93, U1 and L1. C52 wrong: U5, R50, R51. An output not at 0 V: U4, U7, R61,
-     R71.
+   - +5V missing or late: D85, R92, R93, U1 and L1. C52 wrong: U5, R50, R51. An output not at 0 V: U4, U7,
+     R61, R71.
 
 ## Functions, without the Nano
 
@@ -109,10 +112,17 @@ A2 the 10th (DI2), A1 the 11th (DO1) and A0 the 12th (DO2).
 ## USB and 12 V together
 
 10. Put the Nano in, its USB socket over the word "USB", all wires out of the socket first. Load the test
-    sketch, the 12 V off: +5V reads 4.3 to 5.0 V. 12 V limit 0.3 A. Oscilloscope on +5V, single shot,
-    trigger at 5.3 V. Switch the 12 V on with USB in: the peak stays under 5.5 V, and +5V then reads 4.9 to
-    5.1 V. This once: normally the 12 V comes first. Switch the 12 V off, wait 10 s, and repeat with the
-    trigger halfway between the two readings of +5V: it must fire, or the first result proves nothing.
+    sketch, the 12 V off: +5V reads 4.3 to 5.0 V.
+    - **USB must not reach the 12 V.** USB out, nothing on J2 to J6, SW1 all open. Take the 12 V supply's
+      two wires off at the supply, and leave them in J1. Clip the stop lead (1 kΩ), closed, between their
+      free ends. USB in, at room temperature: under 0.5 V across it, while +5V reads as before. About 4 V:
+      D85 is shorted or bridged. In between: it is warm or leaks too much, so let it cool and measure again.
+      Without the 1 kΩ more than 0.5 V is no fault.
+    - USB out, the lead off, and the wires back on the supply, polarity checked. Then USB in again, 12 V
+      limit 0.3 A. Oscilloscope on +5V, single shot, trigger at 5.3 V. Switch the 12 V on with USB in: the
+      peak stays under 5.5 V, and +5V then reads 4.9 to 5.1 V. This once: normally the 12 V comes first.
+      Switch the 12 V off, wait 10 s, and repeat with the trigger halfway between the two readings of +5V:
+      it must fire, or the first result proves nothing.
     - Above 5.5 V: check R92 and R93, and until then never have USB and 12 V on together.
 
 ## Functions and e-stop, with the sketch
@@ -137,6 +147,9 @@ not a clip: VCC, the pin that reads under 1 Ω to C8 with everything off. Closed
     lead: green, and **the outputs stay at 0 V** until the next character. If one comes back by itself,
     correct the sketch before you go on.
     - `a`, `9`, then press the Nano's reset button: 0 V, and it stays there. Take the oscilloscope off.
+    - **USB alone.** `a`, `9`, then the 12 V off, USB still in: write down what `AO1` reads. I expect up to
+      3.4 V (simulated), not 0 V. The 12 V on again: 10 V at once. So press the stop before the 12 V comes
+      back.
 14. **In the Loaf.** Switch off, and take the 12 V supply's wires and the stop lead off. The 12 V supply
     feeds the Loaf, limit 0.5 A, plug centre positive: measure it first. Leave the 10 kΩ on. JP5 is open.
     Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed. Loaf on, then USB: red, 0
@@ -172,7 +185,9 @@ a coil, INT, SYNC, I2C and the readings away from room temperature.
 | 5: C11 to C41 at 10 V / −10 V | 3.99 to 4.07 V / 0.03 to 0.07 V | | |
 | 6: C12 to C42 at 20.0 mA | 2.9 to 3.1 V | | |
 | 9: `12V` with 220 Ω | 10.5 to 11.4 V | | |
+| 10: the 12 V wires on USB alone, 1 kΩ | under 0.5 V | | |
 | 10: peak on +5V | under 5.5 V | | |
 | 12: `AO1`, `AO2` at 0, 5 and 10 V | under 0.3 V, 4.7 to 5.3 V, 9.7 to 10.3 V | | |
+| 13: `AO1` on USB alone, 10 V set | up to 3.4 V (simulated) | | |
 | 15: U9 | under 85 °C | | |
 | 7, 8, 11, 13 and 14: as written | yes | | |

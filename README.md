@@ -177,8 +177,29 @@ Use SPI mode 0 at 1 MHz.
   0.5 H on 24 V is 146 mJ, by calculation and without the coil's resistance.
 
 The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at most), so it
-stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an unpowered Loaf: do not plug
-USB into a Slice there. Unplug it before you switch the Loaf off: other Slices may lack this protection.
+stays off while only USB feeds the Slice. D85 keeps USB off the 12 V: on USB alone this Slice puts under
+0.5 V on the bus, across 1 kΩ. Unplug USB before you switch the Loaf off all the same: other Slices may lack this
+diode, and then put about 4 V there.
+
+### If the 12 V fails while USB is in
+
+The Nano goes on, and so does what the sketch has switched on, as long as the stop line is fed. Simulated, not
+measured:
+
+| | On USB alone | When the 12 V returns |
+| --- | --- | --- |
+| Analog output | **not 0 V:** up to about 3.4 V if 10 V is set, 1.3 V if 5 V is set | back at the set value at once |
+| Digital output, load with its own supply | stays as it was | stays as it was |
+| Load on J6's 12V terminal | off | on again by itself |
+| Current input | its loop opens: 0 mA | reads again |
+
+The analog outputs do not reach 0 V because the DAC runs from USB and feeds the output amplifier (U7) through its
+inputs. U7 is made for 4.5 V and more, so its output in that state is not certain. Only a stop, or D8 LOW, takes
+the outputs to 0 V.
+
+**Press the stop, or take USB out, before you switch the 12 V on again.** If the controller that feeds the stop
+line goes off with the 12 V, all outputs go to their safe state. They can come back by themselves with it, unless
+the sketch remembers the stop.
 
 Firmware: none yet (`firmware/` holds a placeholder). A sketch must read the
 e-stop (D2) with no internal pull-up, as
