@@ -117,7 +117,7 @@ One narrow case is left. Microchip's text (DS22250A, 4.2.4) can be read to say
 that a write alone wakes the DAC while its shutdown pin is low. On that reading,
 a write whose last clock comes just before the stop, and whose DAC_CS rises just
 after it, holds its value through the stop. That window is a few microseconds
-per write. Test it on the bench (below).
+per write. Test it on the bench ([Bench checks](#bench-checks)).
 
 A glitch on the stop line that starts and ends within one HIGH phase of the DAC's
 clock adds a clock edge. It can shift that write by a bit and give a wrong output
@@ -201,20 +201,19 @@ requires of a G3 board.
 - [`plan.md`](plan.md) is the first plan. The board differs from it: 4-20 mA is
   added, and the outputs come from a DAC instead of filtered PWM.
 
-### First bench checks
+### Bench checks
 
-1. 12 V in, no Nano: 5 V, 4.096 V at U5, both analog outputs at 0 V.
-2. Each safe-state case above, with a load on every output: E-stop low, open
-   and unplugged; Nano held in reset; reset with the DAC at 10 V. Then a stop
-   while firmware writes 10 V to both channels without a pause: 0 V every time,
-   over some thousand stops.
-3. Each input at -10, 0 and 10 V and at 4, 12 and 20 mA; the outputs at 0, 5
-   and 10 V into 5 kΩ. Compare with the accuracy table.
-4. 24 V on a current input for ten minutes: temperature of Q11. Then -24 V on an
-   analog output at 0 V and at 10 V, watching R65: stop at 140 °C.
-5. A digital output into a short from a 24 V supply limited to 5 A: it must cut
-   off and recover.
-6. The output's step into 100 nF.
+The first power-up is in [Testing](docs/testing.md). These checks come after it, as they need more
+preparation or can cost the board:
+
+1. A stop while firmware writes 10 V to both channels without a pause: 0 V every time, over some
+   thousand stops.
+2. Each input at -10, 0 and 10 V and at 4, 12 and 20 mA; the outputs at 0, 5 and 10 V into 5 kΩ.
+   Compare with the accuracy table.
+3. 24 V on a current input for ten minutes: temperature of Q11. Then -24 V on an analog output at
+   0 V and at 10 V, watching R65: stop at 140 °C.
+4. A digital output into a short from a 24 V supply limited to 5 A: it must cut off and recover.
+5. The output's step into 100 nF: it settles, and does not go on swinging.
 
 ## Parts with no direct replacement
 
