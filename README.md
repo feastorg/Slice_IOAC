@@ -123,6 +123,30 @@ A glitch on the stop line that starts and ends within one HIGH phase of the DAC'
 clock adds a clock edge. It can shift that write by a bit and give a wrong output
 until the next write, so firmware repeats its writes instead of writing once.
 
+**When the 12 V is missing,** the Nano can still run from USB, and the hardware alone does not switch the
+outputs off ([below](#if-the-12-v-fails-while-usb-is-in)). A6 shows it. So firmware:
+
+- reads A6 at least every 10 ms. 330 to 650 counts are a good bus, about 8.5 to 16.7 V at +5V = 5.0 V.
+  Anything else counts as missing;
+- then writes 0 to both DAC channels, and drops AO_EN, DO1_ON and DO2_ON;
+- refuses every command that switches an output on while A6 is outside the window, and switches nothing on by
+  itself when the 12 V returns: only on a new command, and then as after a stop.
+
+At 12 V A6 reads about 467 counts. When the bus goes it leaves the window after 1.4 ms (simulated), so the
+outputs are off about 12 ms after the bus has fallen below about 8.5 V. A gap shorter than that can go unseen:
+the outputs then dip and come back.
+
+R94 and R95 stand in series so that one short does not put 12 V on the Nano. With 12 V on the bus, any one of the
+three resistors open or shorted, or C82 shorted, reads as missing or too high. With one 100 kΩ
+shorted, a bus of 5 to 9.9 V would read as good, but at 12 V A6 then reads about 786, so the sketch never starts.
+None of them can switch an output on.
+
+**An open joint at A6 itself is different:** the pin floats and can read as a good bus. So before each reading the
+sketch converts the ADC's internal 0 V channel (MUX 1111) and A6 in turn, four times, and uses the last value. A
+floating A6 should then read near 0: I conclude that from the ADC's sampling capacitor, and it is not tested. With
+C82 connected this changes nothing. Steps 10 and 13 of the [power-up page](docs/testing.md) find an open joint when
+the board is new.
+
 This is a stop function with one channel and no redundancy.
 
 For bench use without a backplane, close JP5 ("BENCH"), and open it before the
@@ -145,6 +169,7 @@ slice goes into a Loaf.
 | A2 | DI2 | digital input 2, LOW = on |
 | A3 | DI1 | digital input 1, LOW = on |
 | A4, A5 | I2C_DAT, I2C_CLK | bus I2C, through JP2 and JP1 |
+| A6 | 12V_SENS | the bus 12 V × 0.19 (R94, R95, R96): 2.28 V at 12 V |
 
 | ADC channel | Reads |
 | --- | --- |
@@ -183,7 +208,8 @@ diode, and then put about 4 V there.
 
 ### If the 12 V fails while USB is in
 
-The Nano goes on, and so does what the sketch has switched on, as long as the stop line is fed. Simulated, not
+The Nano goes on. A sketch that reads A6 switches every output off, and keeps it off ([Safe state](#safe-state)).
+**Without that rule** what the sketch has switched on stays on, as long as the stop line is fed. Simulated, not
 measured:
 
 | | On USB alone | When the 12 V returns |
@@ -194,25 +220,26 @@ measured:
 | Current input | its loop opens: 0 mA | reads again |
 
 The analog outputs do not reach 0 V because the DAC runs from USB and feeds the output amplifier (U7) through its
-inputs. U7 is made for 4.5 V and more, so its output in that state is not certain. Only a stop, or D8 LOW, takes
-the outputs to 0 V.
+inputs. U7 is made for 4.5 V and more, so its output in that state is not certain. A stop, D8 LOW or code 0
+takes the outputs to 0 V. J6's 12V terminal has no switch: a load on it always comes back with the 12 V.
 
-**Press the stop, or take USB out, before you switch the 12 V on again.** If the controller that feeds the stop
-line goes off with the 12 V, all outputs go to their safe state. They can come back by themselves with it, unless
-the sketch remembers the stop.
+**With any other sketch take USB out before you switch the 12 V on again.** Pressing the stop helps only if the
+sketch remembers it. If the controller that feeds the stop line goes off with the 12 V, all outputs go to their
+safe state. They can come back by themselves with it, unless the sketch remembers the stop.
 
 Firmware: none yet (`firmware/` holds a placeholder). A sketch must read the
 e-stop (D2) with no internal pull-up, as
 [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+requires of a G3 board. It must also follow the rules for the first DAC write, for a stop and for a missing 12 V
+in [Safe state](#safe-state).
 
 ## Status
 
 - Built: not yet built. The silkscreen title reads
   `BREAD Slice / Analog I/O / Conditioning / SLC_IOAC / G3 r1 12-2026`.
 - Assembly: solder by hand the Nano (A1), D1, J1 to J6 and SW1. The other
-  127 parts have JLC numbers. Nine of them sit on the bottom side: the 5 V
-  regulator's eight and C7, the LED's capacitor. 28 small parts in the dense rows
+  132 parts have JLC numbers. 14 of them sit on the bottom side: the 5 V
+  regulator's nine, the four of the 12 V sense, and C7, the LED's capacitor. 28 small parts in the dense rows
   have no reference on the silkscreen; the fab drawing has them all.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering the
   hand parts; a break-off tab sits partly in front of D1.
