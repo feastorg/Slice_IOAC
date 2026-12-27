@@ -8,17 +8,32 @@ description: "First power-up and first checks for the analog and digital I/O sli
 The board is not built, so nothing has been measured. If a step fails, switch off, do what it says, and
 repeat it before you go on. Values marked "calculated" are mine.
 
-- **Sketch:** there is no firmware yet. Steps 1 to 10 need none. Steps 11 to 15 need a short test sketch:
-  - First D8, A0 and A1 to outputs, LOW, and D9 and D10 to outputs, HIGH. D2, A2 and A3 are plain inputs,
-    **no pull-ups**. SPI mode 0, 1 MHz. D5 drives the LED: red while D2 is LOW, else green.
-  - Every second it prints D2, A2, A3 and the eight codes of the ADC (U3), CH0 first.
-  - `0`, `5` and `9` write code 0, 2000 or 4000 (0, 5, 10 V) to both channels of the DAC (U4), gain 1,
-    unbuffered. `a` writes code 0, then sets D8 HIGH. `1` and `2` switch A1 and A0 on and off.
-  - Every 10 ms it reads A6 as the README's [Safe state](../README.md#safe-state) says, and prints the count
-    once a second. Outside 330 to 650 it writes code 0 and sets D8, A0 and A1 LOW, until the next character
-    with A6 inside again.
-  - Any LOW on D2 is remembered: 0.5 s later D8, A0 and A1 go LOW and stay LOW until the next character. The
+- **Sketch:** steps 1 to 9 need none. Steps 10 to 15 use the one in [`firmware/`](../firmware/). It has not run
+  on a board yet. From the repo's root, `pio run -d firmware -t upload` builds it and loads it. Then
+  `pio device monitor -d firmware` shows what it prints, at 115200 baud, and sends each character you type.
+  Opening the monitor usually resets the Nano: everything is then off.
+  - Every second, and after each command, it prints one line. DO is `DO1`, then `DO2`:
+
+    ```text
+    D2=1 A2=1 A3=1 A6=467 CH0-7=0 0 0 0 2560 2560 2560 2560 AO=4000 DO=1 0
+    ```
+
+    AO is the DAC's code, or `off` while D8 is LOW. At the end it adds `STOP` in a stop, and `NO 12V` while
+    A6 is outside 330 to 650. On the desk, with the Nano alone, every input is open, so any values are
+    right: only the line has to come. In the board, on USB alone and with nothing connected, it shows D2=0,
+    A2=1, A3=1, A6 under 30, the first four codes near 0, the last four near 2560, and `STOP NO 12V`.
+  - `a` writes code 0 to both channels of the DAC (U4), then sets D8 HIGH: both analog outputs on, at 0 V. `0`,
+    `5` and `9` then write code 0, 2000 or 4000 (0, 5, 10 V) to both. Before `a`, `5` and `9` do nothing.
+  - `1` and `2` switch `DO1` (A1) and `DO2` (A0) on, and a second time does nothing. `x` switches everything
+    off, at any time. It is the only character that switches them off.
+  - The LED is blue for the first second, then red while D2 is LOW, amber while the 12 V is missing, else green.
+    Red wins over amber. Without the stop lead red is right.
+  - It reads A6 at least every 10 ms, as the README's [Safe state](../README.md#safe-state) says. Outside 330 to
+    650 it writes code 0 and sets D8, A0 and A1 LOW.
+  - Any LOW on D2 is remembered: 0.5 s later D8, A0 and A1 go LOW, or at the release if that comes sooner. The
     half second lets you see what the hardware does alone.
+  - After a stop or a missing 12 V everything stays off until a new `a`, `1` or `2`. What you typed before it
+    was over does not count.
 - **You need** a Nano, and two 1 × 15 sockets for it, soldered in its place; two bench supplies with a
   current limit and an output switch, one for 12 V and a **second** that goes from 0 to 24 V; a meter that
   reads mA; an oscilloscope; short wires for the terminals and the Nano's socket; 220 Ω, 5 W; two 22 Ω, 25 W
@@ -116,7 +131,8 @@ A2 the 10th (DI2), A1 the 11th (DO1) and A0 the 12th (DO2).
 ## USB and 12 V together
 
 10. Put the Nano in, its USB socket over the word "USB", all wires out of the socket first. Load the test
-    sketch, the 12 V off: +5V reads 4.3 to 5.0 V.
+    sketch, the 12 V off: +5V reads 4.3 to 5.0 V. The LED is red, with and without the 12 V, as the stop
+    lead is not in yet. The line ends in `STOP NO 12V`, and in `STOP` with the 12 V on.
     - **USB must not reach the 12 V.** USB out, nothing on J2 to J6, SW1 all open. Take the 12 V supply's
       two wires off at the supply, and leave them in J1. Clip the stop lead (1 kΩ), closed, between their
       free ends. USB in, at room temperature: under 0.5 V across it, while +5V reads as before and the
@@ -147,13 +163,15 @@ not a clip: VCC, the pin that reads under 1 Ω to C8 with everything off. Closed
 13. **Stop.** Oscilloscope: one channel on `AO1`, the other on R83, the end nearer the bus socket (D8). 100
     ms per division, single shot, trigger on `AO1` falling through 5 V. `a`, `9`, then open the stop lead:
     `AO1` falls to 0 V **at once, while R83 stays at 5 V for the half second.** That is the hardware alone.
-    If both fall together, the hardware did nothing: U8 or U4, and go no further. The LED is red. Close the
-    lead: green, and **the outputs stay at 0 V** until the next character. If one comes back by itself,
-    correct the sketch before you go on.
+    If R83 falls sooner, the lead bounced: open it again after a new `a`, `9`. If both fall together every
+    time, the hardware did nothing: U8 or U4, and go no further. The LED is red. Close the lead: green, and
+    **the outputs stay at 0 V** until a new `a`, `9`. If one comes back by itself, correct the sketch before
+    you go on.
     - `a`, `9`, then press the Nano's reset button: 0 V, and it stays there. Take the oscilloscope off.
-    - **The 12 V fails.** `a`, `9`, `1`, then the 12 V off, USB still in: `AO1` goes to 0 V, and A6 prints
-      under 30. The 12 V on again: **everything stays off** until the next character. `AO1` stays at about 3
-      V, or jumps back to 10 V: the sketch has missed it. Correct it before anything is connected.
+    - **The 12 V fails.** `a`, `9`, `1`, then the 12 V off, USB still in: `AO1` goes to 0 V, A6 prints
+      under 30, and the LED is amber. The 12 V on again: green, and **everything stays off** until a new `a` or
+      `1`. `AO1` stays at about 3 V, or jumps back to 10 V: the sketch has missed it. Correct it before
+      anything is connected.
 14. **In the Loaf.** Switch off, and take the 12 V supply's wires and the stop lead off. The 12 V supply
     feeds the Loaf, limit 0.5 A, plug centre positive: measure it first. Leave the 10 kΩ on. JP5 is open.
     Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed. Loaf on, then USB: red, 0
@@ -171,7 +189,9 @@ not a clip: VCC, the pin that reads under 1 Ω to C8 with everything off. Closed
     J6 `GND`. Switch on: 0 A. `1`: 0.5 A. `2`: 1.0 A. The resistors take 5.5 W each: do not touch them. 30
     minutes. `DO1` and `DO2` read under 0.2 V, and U9 stays under 85 °C, which is my own limit. If not:
     second supply off, and check U9's joints.
-    - Then `1` and `2` off: 0 A. In both cases switch off, let it cool, and take the wires off.
+    - Both off by themselves: a dip in the 12 V or on the stop line that was too short to see. Send `1` and
+      `2` again. If it comes back, check the 12 V supply and the stop lead.
+    - Then `x`: 0 A. In both cases switch off, let it cool, and take the wires off.
 
 **A board that passes this page is still not ready for** mains, or for stopping anything dangerous by
 itself. Not tested, because it can cost the board: 24 V on an analog output or on a current input, and a
