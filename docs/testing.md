@@ -19,9 +19,9 @@ repeat it before you go on. Values marked "calculated" are mine.
 - **You need** a Nano, and two 1 × 15 sockets for it, soldered in its place; two bench supplies with a
   current limit and an output switch, one for 12 V and a **second** that goes from 0 to 24 V; a meter that
   reads mA; an oscilloscope; short wires for the terminals and the Nano's socket; 220 Ω, 5 W; two 22 Ω, 25 W
-  in metal cases, screwed to a metal plate; 470 Ω, 1 W; 10 kΩ; 100 nF; the **stop lead**, a wire with 1 kΩ
-  and a switch in it; a thermometer (infrared, or a probe under insulating tape); and at the end a Loaf with
-  its e-stop wired.
+  in metal cases, screwed to a metal plate; 470 Ω, 1 W; 10 kΩ; the **stop lead**, a wire with 1 kΩ and a
+  switch in it; a thermometer (infrared, or a probe under insulating tape); and at the end a Loaf with its
+  e-stop wired.
 - **What can hurt:** nothing protects against reversed polarity on J1. The 220 Ω and the 22 Ω get hot.
   **Never mains on any terminal,** the isolated ones included.
 - **Releasing the stop can switch a load on.** The hardware does not remember a stop: every output that the
@@ -33,9 +33,9 @@ repeat it before you go on. Values marked "calculated" are mine.
 - **Where to clip.** GND is J1 pins 1, 5 and 10 and the `GND` terminals of J2, J3, J4 and J6. +5V is C8, the
   end nearer the bus socket. The oscilloscope's ground is earthed and goes to GND only, never to a `DI`
   terminal.
-- **The second supply must float** in steps 5, 7 and 11. With nothing connected and its output off, measure
-  from its plus and its minus to the earth pin of its mains plug: both open. If a metal link joins minus to
-  earth, take it off.
+- **The second supply must float** in steps 5, 7 and 11. Unplugged, with nothing connected, measure from its
+  plus and its minus to the earth pin of its mains plug: both open. If a metal link joins minus to earth,
+  take it off.
 
 ## Before power
 
@@ -82,7 +82,7 @@ A2 the 10th (DI2), A1 the 11th (DO1) and A0 the 12th (DO2).
    `AI4` at C41.
    - Wrong at one input: its three resistors at that capacitor. Wrong at all: back to C52 in step 4.
 6. **Current inputs.** Switch off. SW1 switch 1 closed, and the meter in mA. In a row: second supply's plus,
-   470 Ω, meter, `AI1`; minus to `GND`. Switch on at 0 V and raise it to 20.0 mA, at about 14 V
+   470 Ω, meter, `AI1`; minus to `GND`. Limit 30 mA. Switch on at 0 V and raise it to 20.0 mA, at about 14 V
    (calculated). Switch off, put the meter back on volts and a wire in its place, and switch on: C12, the
    end toward J2, reads 2.9 to 3.1 V. Then switch off, open the switch, and do the same for `AI2` and C22,
    `AI3` and C32, `AI4` and C42.
@@ -95,9 +95,11 @@ A2 the 10th (DI2), A1 the 11th (DO1) and A0 the 12th (DO2).
 8. **The hardware stop, without firmware.** Second supply at 12 V, limit 0.3 A: plus to the 220 Ω, the 220 Ω
    to `DO1`, minus to J6 `GND`. A wire in the socket from A1 to 5V: the output is asked to be on. No stop
    lead. Switch on: **nothing across the 220 Ω,** and `DO1` reads 12 V.
-   - Switch off. The stop lead, closed, from the hole 5V to J1 pin 6 ("ESTOP"). Switch on: `DO1` reads under
-     0.1 V and 0.05 A flows. Raise the second supply slowly to 24 V: 0.10 to 0.12 A, and the resistor gets
-     hot. Open the lead: off at once. Back to 12 V, and close it: **on again by itself.**
+   - Switch off. The stop lead, closed, to J1 pin 6 ("ESTOP"), the sixth from the top: pin 9 has 12 V. Its
+     other end goes into the hole 5V together with the A1 wire: twist the two ends together first. Switch
+     on: `DO1` reads under 0.1 V and 0.05 A flows. Raise the second supply slowly to 24 V: 0.10 to 0.12 A,
+     and the resistor gets hot. Open the lead: off at once. Back to 12 V, and close it: **on again by
+     itself.**
    - On without the stop lead: the stop does not work. Check U2, U8 and JP5, and go no further. Never on: J1
      pin 6 should read about 4.9 V. Then check U8 and U9.
    - Switch off, and repeat with `DO2` and the wire at A0. Then switch off and take everything off.
@@ -121,38 +123,38 @@ not a clip: VCC, the pin that reads under 1 Ω to C8 with everything off. Closed
 
 11. **The ADC.** Nothing on the terminals: the last four codes read 2530 to 2590. Then `AI1` as in step 5:
     the eighth code (CH7) reads 4018 to 4078 at 10 V and 18 to 78 at −10 V. `AI2`, `AI3` and `AI4` are the
-    seventh, sixth and fifth. As in step 6, 20 mA into `AI1` gives 2970 to 3030 in the first code; `AI2` to
-    `AI4` are the second to fourth. Then switch off, SW1 all open, and take the wires off.
+    seventh, sixth and fifth. 20 mA into `AI1` as in step 6, but with the meter left in the row, gives 2940
+    to 3060 in the first code; `AI2` to `AI4` are the second to fourth. Then switch off, SW1 all open, and
+    take the wires off.
 12. **Analog outputs.** 10 kΩ from `AO1` to `GND`. Before `a`, both outputs read under 0.05 V. Send `a`:
     under 0.3 V. `5`: 4.7 to 5.3 V on both. `9`: 9.7 to 10.3 V. Move the 10 kΩ to `AO2`, switched off, and
     repeat.
     - Stops short of 9.7 V: the 12 V reads under 11 V at the board. One output wrong: U7 and its resistors.
-    - 100 nF across the 10 kΩ, oscilloscope on it, `0` and `5` in turn: it settles, and does not go on
-      swinging. Take the 100 nF off again.
-13. **Stop.** Oscilloscope: one channel on `AO1`, the other on R83, the end nearer the bus socket (D8). `a`,
-    `9`, then open the stop lead: `AO1` falls to 0 V **at once, while R83 stays at 5 V for the half
-    second.** That is the hardware alone. If both fall together, the hardware did nothing: U8 or U4, and go
-    no further. The LED is red. Close the lead: green, and **the outputs stay at 0 V** until the next
-    character. If one comes back by itself, correct the sketch before you go on.
+13. **Stop.** Oscilloscope: one channel on `AO1`, the other on R83, the end nearer the bus socket (D8). 100
+    ms per division, single shot, trigger on `AO1` falling through 5 V. `a`, `9`, then open the stop lead:
+    `AO1` falls to 0 V **at once, while R83 stays at 5 V for the half second.** That is the hardware alone.
+    If both fall together, the hardware did nothing: U8 or U4, and go no further. The LED is red. Close the
+    lead: green, and **the outputs stay at 0 V** until the next character. If one comes back by itself,
+    correct the sketch before you go on.
     - `a`, `9`, then press the Nano's reset button: 0 V, and it stays there. Take the oscilloscope off.
-14. **In the Loaf.** Switch off, and take the 12 V supply's wires and the stop lead off. Leave the 10 kΩ on.
-    JP5 is open. Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed. Loaf on, then
-    USB: red, 0 V. Release: green, still 0 V. `a`, `9`: 10 V, if the bus has 11.0 V or more. Press: 0 V.
-    Release: it stays at 0 V. Not red with the stop pressed: look at JP5.
+14. **In the Loaf.** Switch off, and take the 12 V supply's wires and the stop lead off. The 12 V supply
+    feeds the Loaf, limit 0.5 A, plug centre positive: measure it first. Leave the 10 kΩ on. JP5 is open.
+    Seat the Slice with the Loaf off, no other Slice in it, and its stop pressed. Loaf on, then USB: red, 0
+    V. Release: green, still 0 V. `a`, `9`: 10 V, if the bus has 11.0 V or more. Press: 0 V. Not red with
+    the stop pressed: look at JP5.
     - USB out, then the Loaf off and on: 0 V. Then Loaf off, take the Slice out and the 10 kΩ off.
 
 ## At its limits
 
-15. **Both digital outputs at 0.5 A,** on the bench supply, with the stop lead. Everything off. Second
-    supply at 11 V, limit 1.2 A: plus to both 22 Ω, one to `DO1`, the other to `DO2`, minus to J6 `GND`.
-    Switch on: 0 A. `1`: 0.5 A. `2`: 1.0 A. The resistors take 5.5 W each: do not touch them. 30 minutes.
-    `DO1` and `DO2` read under 0.2 V, and U9 stays under 85 °C, which is my own limit. If not: second supply
-    off, and check U9's joints.
-    - **If you have an electronic load,** it replaces one 22 Ω at a time. Everything off, constant current,
-      0 A, 10 W or more: its plus to the supply's plus, its minus to `DO1`. **Its minus must float there,**
-      as an earthed one bypasses `DO1`. Switch on, `1`, then slowly up to 0.5 A, and back to 0 A before
-      every `1` and after every stop.
-    - In both cases switch off, let it cool, and take the wires off.
+15. **Both digital outputs at 0.5 A.** Everything off, the Slice out of the Loaf. Put back, with socket
+    wires: the 12 V supply, limit 0.3 A, minus to J1 pin 1, plus to pin 2, not pin 3, which now leads to the
+    Nano; and the stop lead, closed, from the ICSP header's VCC to J1 pin 6. Check them with the meter
+    before you switch on. Set the second supply to 11 V before you connect it: a setting left at 24 V would
+    put 1.1 A through each 22 Ω. Limit 1.2 A, plus to both 22 Ω, one to `DO1`, the other to `DO2`, minus to
+    J6 `GND`. Switch on: 0 A. `1`: 0.5 A. `2`: 1.0 A. The resistors take 5.5 W each: do not touch them. 30
+    minutes. `DO1` and `DO2` read under 0.2 V, and U9 stays under 85 °C, which is my own limit. If not:
+    second supply off, and check U9's joints.
+    - Then `1` and `2` off: 0 A. In both cases switch off, let it cool, and take the wires off.
 
 **A board that passes this page is still not ready for** mains, or for stopping anything dangerous by
 itself. Not tested, because it can cost the board: 24 V on an analog output or on a current input, and a

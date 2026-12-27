@@ -213,6 +213,7 @@ preparation or can cost the board:
 3. 24 V on a current input for ten minutes: temperature of Q11. Then -24 V on an analog output at
    0 V and at 10 V, watching R65: stop at 140 °C.
 4. A digital output into a short from a 24 V supply limited to 5 A: it must cut off and recover.
+5. The output's step into 100 nF: it settles, and does not go on swinging.
 
 ## Parts with no direct replacement
 
