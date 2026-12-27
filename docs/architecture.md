@@ -37,7 +37,11 @@ This Slice is designed as a template for creating new Slice modules, with varian
 
 ## 🔋 Power Domains
 
-- Logic power: ...
+- Logic power: 5 V from the AP63205 buck on the bus 12 V, through D85 (B340A). D85 keeps the Nano's
+  USB power off the bus. The divider that switches the buck on and off (R92, R93) sits on the bus side
+  of it, so the voltages at which it starts and stops do not depend on the diode.
+- Output amplifier: the bus 12 V through D50. Sensor supply on J6: the bus 12 V through D83 and F1.
+- The Nano sees the bus 12 V at A6, through R94, R95 and R96, as it can run from USB without it.
 - High-current domain: ...
 
 ## 🧩 Mechanical
